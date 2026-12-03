@@ -2,8 +2,11 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Jalan Kita — Edukasi & Pelaporan Penyalahgunaan Trotoar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081224" />
+  <link rel="icon" type="image/png" href="logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
+  <title>Ruang Jalan Kita — Edukasi &amp; Pelaporan Penyalahgunaan Trotoar</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +15,9 @@
     tailwind.config = {
       theme: {
         extend: {
+          screens: {
+            xs: '400px',
+          },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
@@ -30,34 +36,62 @@
   <style>
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 5.25rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Pastikan input tanggal/waktu tidak meluber di iOS Safari & browser mobile sempit */
+    input[type='datetime-local'] {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .wrap-anywhere {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-clip selection:bg-amber-200 selection:text-slate-900">
   <!-- Navbar Responsif -->
-  <header class="sticky top-0 z-40 bg-brandNavy-950/95 backdrop-blur border-b border-slate-800 text-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <a href="#beranda" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold shrink-0 shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+  <header id="siteHeader" class="sticky top-0 z-40 bg-brandNavy-950/95 backdrop-blur border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brandNavy-900 ring-1 ring-amber-400/50 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+          <img
+            src="logo.jpeg"
+            alt="Logo Ruang Jalan Kita"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="hidden w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
           </svg>
         </div>
-        <div class="truncate">
-          <span class="block text-base sm:text-lg font-bold tracking-tight truncate">Ruang Jalan Kita</span>
-          <span class="hidden sm:block text-xs text-slate-300 truncate">Hak Pejalan Kaki, Ketertiban Umum &amp; Pelaporan Publik</span>
+        <div class="min-w-0">
+          <span class="block text-sm xs:text-base sm:text-lg font-bold tracking-tight truncate">Ruang Jalan Kita</span>
+          <span class="hidden lg:block text-xs text-slate-300 truncate">Hak Pejalan Kaki, Ketertiban Umum &amp; Pelaporan Publik</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
-        <a href="#beranda" class="hover:text-amber-300 transition-colors">Beranda</a>
-        <a href="#edukasi" class="hover:text-amber-300 transition-colors">Aturan &amp; Instansi</a>
-        <a href="#lapor" class="hover:text-amber-300 transition-colors">Form Laporan</a>
-        <a href="#riwayat" class="hover:text-amber-300 transition-colors">Draf Lokal</a>
+      <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
+        <a href="#beranda" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors focus:outline-none focus-visible:text-amber-300">Beranda</a>
+        <a href="#edukasi" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors focus:outline-none focus-visible:text-amber-300">Aturan &amp; Instansi</a>
+        <a href="#lapor" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors focus:outline-none focus-visible:text-amber-300">Form Laporan</a>
+        <a href="#riwayat" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors focus:outline-none focus-visible:text-amber-300">Draf Lokal</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="#lapor" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors shadow-sm">
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="#lapor"
+          class="inline-flex items-center justify-center whitespace-nowrap min-h-[40px] sm:min-h-[42px] px-3 xs:px-3.5 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold transition-colors shadow-sm"
+        >
           Buat Laporan
         </a>
         <button
@@ -65,12 +99,13 @@
           id="btnMobileMenu"
           aria-label="Buka atau tutup menu navigasi"
           aria-expanded="false"
-          class="md:hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 transition-colors"
+          aria-controls="mobileNav"
+          class="md:hidden inline-flex items-center justify-center min-w-[42px] min-h-[42px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 transition-colors cursor-pointer"
         >
-          <svg id="iconHamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="iconHamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -78,64 +113,78 @@
     </div>
 
     <!-- Menu Mobile -->
-    <div id="mobileNav" class="hidden md:hidden border-t border-slate-800 bg-brandNavy-900 px-4 py-3 space-y-1 text-sm font-medium">
-      <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Beranda</a>
-      <a href="#edukasi" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Edukasi Aturan &amp; Instansi</a>
-      <a href="#lapor" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Lokasi</a>
-      <a href="#riwayat" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Ringkasan Draf Lokal</a>
-    </div>
+    <nav id="mobileNav" aria-label="Navigasi Mobile" class="hidden md:hidden border-t border-slate-800 bg-brandNavy-900 px-3.5 sm:px-6 py-3 space-y-1 text-sm font-medium shadow-lg">
+      <a href="#beranda" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Beranda</a>
+      <a href="#edukasi" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Edukasi Aturan &amp; Instansi</a>
+      <a href="#lapor" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Lokasi</a>
+      <a href="#riwayat" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-100">Ringkasan Draf Lokal</a>
+    </nav>
   </header>
 
   <main>
     <!-- Hero / Beranda -->
-    <section id="beranda" class="bg-gradient-to-br from-brandNavy-950 via-brandNavy-900 to-brandNavy-800 text-white border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-semibold">
-            <span>Kajian Hukum Tata Ruang &amp; Ketertiban Umum</span>
+    <section id="beranda" class="scroll-mt-20 bg-gradient-to-br from-brandNavy-950 via-brandNavy-900 to-brandNavy-800 text-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 xl:py-20 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <img
+              src="logo.jpeg"
+              alt="Lambang Ruang Jalan Kita — Hukum & Ketertiban Umum"
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0 shadow-md ring-2 ring-amber-400/60 bg-brandNavy-950"
+              onerror="this.classList.add('hidden')"
+            />
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-semibold">
+              <span>Kajian Hukum Tata Ruang &amp; Ketertiban Umum</span>
+            </div>
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+          <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-extrabold leading-[1.18] tracking-tight">
             Trotoar Adalah Hak Pejalan Kaki, Bukan Lahan Parkir atau Dagang.
           </h1>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+          <p class="text-slate-200 text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed max-w-2xl">
             Platform edukasi dan pelaporan warga untuk merespons penyalahgunaan trotoar. Warga dapat menyusun laporan lokasi, titik koordinat atau tautan peta, serta catatan bukti yang terhubung langsung ke pesan WhatsApp instansi terkait.
           </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#lapor" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold transition-colors shadow">
+          <div class="flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center gap-3 pt-1">
+            <a
+              href="#lapor"
+              class="inline-flex items-center justify-center min-h-[46px] px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 text-sm font-bold transition-colors shadow text-center"
+            >
               Laporkan Pelanggaran Trotoar
             </a>
-            <a href="#edukasi" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-colors">
+            <a
+              href="#edukasi"
+              class="inline-flex items-center justify-center min-h-[46px] px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-colors text-center"
+            >
               Pelajari Aturan &amp; Kewenangan
             </a>
           </div>
         </div>
 
         <!-- Ringkasan Poin Kunci Hukum & Praktik -->
-        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-brandNavy-800">Inti Permasalahan &amp; Solusi</h2>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">Fokus UAS Hukum</span>
+        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-4 sm:p-6 shadow-xl border border-slate-200 space-y-4 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brandNavy-800">Inti Permasalahan &amp; Solusi</h2>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold shrink-0">Fokus UAS Hukum</span>
           </div>
-          <ul class="space-y-3 text-sm text-slate-700">
+          <ul class="space-y-3.5 text-sm text-slate-700">
             <li class="flex items-start gap-3">
               <span class="mt-0.5 w-6 h-6 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">1</span>
-              <div>
+              <div class="min-w-0">
                 <p class="font-semibold text-slate-900">Perlindungan Pejalan Kaki &amp; Disabilitas</p>
-                <p class="text-xs sm:text-sm text-slate-600">Trotoar diperuntukkan bagi pejalan kaki, termasuk lansia, anak-anak, dan penyandang disabilitas.</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Trotoar diperuntukkan bagi pejalan kaki, termasuk lansia, anak-anak, dan penyandang disabilitas.</p>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-0.5 w-6 h-6 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">2</span>
-              <div>
+              <div class="min-w-0">
                 <p class="font-semibold text-slate-900">Pelaporan Terstruktur ke WhatsApp</p>
-                <p class="text-xs sm:text-sm text-slate-600">Menyusun format laporan berisi jenis pelanggaran, lokasi, koordinat/link peta, dan waktu kejadian.</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Menyusun format laporan berisi jenis pelanggaran, lokasi, koordinat/link peta, dan waktu kejadian.</p>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-0.5 w-6 h-6 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">3</span>
-              <div>
+              <div class="min-w-0">
                 <p class="font-semibold text-slate-900">Koordinasi Dishub &amp; Satpol PP</p>
-                <p class="text-xs sm:text-sm text-slate-600">Membantu mengarahkan laporan sesuai fungsi penataan lalu lintas/fasilitas jalan dan ketertiban umum.</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Membantu mengarahkan laporan sesuai fungsi penataan lalu lintas/fasilitas jalan dan ketertiban umum.</p>
               </div>
             </li>
           </ul>
@@ -144,10 +193,10 @@
     </section>
 
     <!-- Edukasi Aturan Trotoar & Instansi Terkait -->
-    <section id="edukasi" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+    <section id="edukasi" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-8 sm:space-y-10">
       <div class="max-w-3xl space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Edukasi Aturan Trotoar</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
           Mengapa Penyalahgunaan Trotoar Menjadi Masalah Hukum &amp; Ruang Publik?
         </h2>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -156,39 +205,39 @@
       </div>
 
       <!-- Jenis Penyalahgunaan Umum -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5 min-w-0">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Parkir Kendaraan Roda 2 &amp; 4</h3>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Parkir Kendaraan Roda 2 &amp; 4</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
             Motor dan mobil yang diparkir di atas trotoar menutup jalur pejalan kaki serta merusak ubin pengarah (<em>guiding block</em>) bagi penyandang tunanetra.
           </p>
         </article>
 
-        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5 min-w-0">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Lapak Jualan / PKL di Trotoar</h3>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Lapak Jualan / PKL di Trotoar</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
             Gerobak, meja, tenda, atau barang dagangan yang menempati badan trotoar mengurangi lebar ruang jalan umum dan mengganggu akses keluar-masuk bangunan.
           </p>
         </article>
 
-        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5 min-w-0 sm:col-span-2 lg:col-span-1">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Material &amp; Penghalang Fisik</h3>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Material &amp; Penghalang Fisik</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
             Penumpukan material bangunan, pot besar, papan reklame, atau rantai penghalang privat yang menghambat mobilitas pejalan kaki dan pengguna kursi roda.
           </p>
@@ -196,32 +245,32 @@
       </div>
 
       <!-- Ringkasan Kewenangan Instansi Terkait -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">Peran &amp; Kewenangan Instansi Terkait</h3>
+      <div class="bg-white rounded-2xl p-5 sm:p-6 lg:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="min-w-0">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Peran &amp; Kewenangan Instansi Terkait</h3>
             <p class="text-sm text-slate-600">Pemetaan singkat koordinasi penertiban dan pengawasan di lapangan.</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold w-fit">
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold w-fit shrink-0">
             Catatan Edukasi Hukum
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-2">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-brandNavy-900 text-base">Satpol PP (Satuan Polisi Pamong Praja)</h4>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-brandNavy-900 text-amber-300">Ketertiban Umum</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-2.5 min-w-0">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h4 class="font-bold text-brandNavy-900 text-base leading-snug">Satpol PP (Satuan Polisi Pamong Praja)</h4>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-brandNavy-900 text-amber-300 shrink-0">Ketertiban Umum</span>
             </div>
             <p class="text-sm text-slate-700 leading-relaxed">
               Berperan dalam penegakan peraturan daerah (Perda) terkait ketentraman, ketertiban umum, dan perlindungan masyarakat, termasuk penertiban lapak/PKL atau penggunaan ruang publik yang melanggar ketentuan daerah.
             </p>
           </div>
 
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-2">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-brandNavy-900 text-base">Dinas Perhubungan (Dishub)</h4>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-400 text-slate-950">Lalu Lintas &amp; Parkir</span>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-2.5 min-w-0">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h4 class="font-bold text-brandNavy-900 text-base leading-snug">Dinas Perhubungan (Dishub)</h4>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 shrink-0">Lalu Lintas &amp; Parkir</span>
             </div>
             <p class="text-sm text-slate-700 leading-relaxed">
               Berperan dalam urusan penyelenggaraan lalu lintas dan angkutan jalan, pengaturan/pengawasan perparkiran, serta dukungan kelancaran arus jalan dan fasilitas keselamatan lalu lintas di kawasan jalan.
@@ -232,11 +281,11 @@
     </section>
 
     <!-- Form Laporan Lokasi Pelanggaran (Terhubung ke WhatsApp) -->
-    <section id="lapor" class="bg-slate-100 border-y border-slate-200 py-12 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-3xl mb-8 space-y-2">
+    <section id="lapor" class="scroll-mt-20 bg-slate-100 border-y border-slate-200 py-10 sm:py-14 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-6 sm:mb-8 space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Pelaporan Warga via WhatsApp</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             Form Laporan Lokasi Penyalahgunaan Trotoar
           </h2>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -244,9 +293,9 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <!-- Kolom Form Utama -->
-          <form id="laporanForm" class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5" novalidate>
+          <form id="laporanForm" class="lg:col-span-7 min-w-0 bg-white rounded-2xl p-4 sm:p-6 lg:p-7 border border-slate-200 shadow-sm space-y-5" novalidate>
             <!-- Nama Pelapor -->
             <div>
               <label for="namaPelapor" class="block text-sm font-bold text-slate-800 mb-1.5">
@@ -256,10 +305,11 @@
                 type="text"
                 id="namaPelapor"
                 name="namaPelapor"
+                autocomplete="name"
                 placeholder="Contoh: Budi Santoso (kosongkan jika ingin ditulis Anonim)"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
               />
-              <p class="mt-1 text-xs text-slate-500">
+              <p class="mt-1.5 text-xs text-slate-500 leading-relaxed">
                 Nama akan dicantumkan pada pesan laporan kepada pihak berwenang (jika dikosongkan, otomatis tertulis <strong>Anonim</strong>).
               </p>
             </div>
@@ -273,7 +323,8 @@
                 id="jenisPelanggaran"
                 name="jenisPelanggaran"
                 required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                aria-describedby="errJenis"
+                class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
               >
                 <option value="">-- Pilih jenis pelanggaran trotoar --</option>
                 <option value="Parkir liar di trotoar">Parkir liar di trotoar</option>
@@ -281,7 +332,9 @@
                 <option value="Penghalang/material di trotoar">Penghalang/material di trotoar</option>
                 <option value="Lainnya">Lainnya</option>
               </select>
-              <p id="errJenis" class="hidden mt-1 text-xs font-medium text-red-600">Silakan pilih jenis pelanggaran terlebih dahulu.</p>
+              <p id="errJenis" class="hidden mt-1.5 text-xs font-medium text-red-600" role="alert">
+                Silakan pilih jenis pelanggaran terlebih dahulu.
+              </p>
 
               <!-- Input Manual Saat Memilih "Lainnya" -->
               <div id="wrapJenisLainnya" class="hidden mt-3 rounded-xl bg-amber-50/70 border border-amber-300 p-3.5 space-y-1.5">
@@ -292,10 +345,11 @@
                   type="text"
                   id="jenisPelanggaranLainnya"
                   name="jenisPelanggaranLainnya"
+                  aria-describedby="errJenisLainnya"
                   placeholder="Contoh: Bengkel motor menempati trotoar atau kabel menjuntai rendah"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                  class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
                 />
-                <p id="errJenisLainnya" class="hidden text-xs font-medium text-red-600">
+                <p id="errJenisLainnya" class="hidden text-xs font-medium text-red-600" role="alert">
                   Karena memilih Lainnya, jenis pelanggaran wajib diketik secara manual.
                 </p>
               </div>
@@ -311,44 +365,48 @@
                 id="lokasiJalan"
                 name="lokasiJalan"
                 required
+                aria-describedby="errLokasi"
                 placeholder="Contoh: Trotoar Jl. Sudirman depan halte / ruko No. 12"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
               />
-              <p id="errLokasi" class="hidden mt-1 text-xs font-medium text-red-600">Lokasi, nama jalan, atau patokan wajib diisi.</p>
+              <p id="errLokasi" class="hidden mt-1.5 text-xs font-medium text-red-600" role="alert">
+                Lokasi, nama jalan, atau patokan wajib diisi.
+              </p>
             </div>
 
             <!-- Koordinat / Link Google Maps + Tombol Geolocation -->
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-col xs:flex-row xs:items-center xs:justify-between gap-2.5">
                 <label for="koordinatMaps" class="text-sm font-bold text-slate-800">
                   Koordinat atau Link Google Maps
                 </label>
                 <button
                   type="button"
                   id="btnAmbilLokasi"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brandNavy-900 hover:bg-brandNavy-800 text-white text-xs font-semibold transition-colors shrink-0"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl bg-brandNavy-900 hover:bg-brandNavy-800 active:bg-brandNavy-950 text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer w-full xs:w-auto"
                 >
-                  <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  Ambil Lokasi Saat Ini
+                  <span id="labelAmbilLokasi">Ambil Lokasi Saat Ini</span>
                 </button>
               </div>
               <input
                 type="text"
                 id="koordinatMaps"
                 name="koordinatMaps"
+                inputmode="url"
                 placeholder="Tempel link Google Maps atau koordinat (cth: -7.7956, 110.3695)"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
               />
-              <div id="statusLokasi" class="text-xs text-slate-600 leading-relaxed">
+              <div id="statusLokasi" class="text-xs text-slate-600 leading-relaxed wrap-anywhere">
                 Anda dapat menekan <strong>Ambil Lokasi Saat Ini</strong> (memerlukan izin lokasi browser) atau mengetik/menempelkan link Google Maps maupun koordinat secara manual.
               </div>
             </div>
 
             <!-- Unggah / Pilih Foto Bukti Pelanggaran -->
-            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4 space-y-3">
+            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-3.5 sm:p-4 space-y-3 overflow-hidden">
               <label for="fotoBukti" class="block text-sm font-bold text-slate-800">
                 Unggah / Pilih Foto Bukti Pelanggaran
               </label>
@@ -357,17 +415,17 @@
                 id="fotoBukti"
                 name="fotoBukti"
                 accept="image/*"
-                class="block w-full text-xs sm:text-sm text-slate-700 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brandNavy-900 file:text-amber-300 hover:file:bg-brandNavy-800 cursor-pointer"
+                class="block w-full max-w-full text-xs sm:text-sm text-slate-700 file:mr-3 file:min-h-[40px] file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brandNavy-900 file:text-amber-300 hover:file:bg-brandNavy-800 cursor-pointer"
               />
 
               <!-- Pratinjau Foto -->
               <div id="previewContainer" class="hidden pt-2">
-                <div class="flex items-center justify-between mb-2">
-                  <span id="namaFileFoto" class="text-xs font-semibold text-slate-700 truncate"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span id="namaFileFoto" class="text-xs font-semibold text-slate-700 wrap-anywhere min-w-0 flex-1"></span>
                   <button
                     type="button"
                     id="btnHapusFoto"
-                    class="text-xs font-semibold text-red-600 hover:text-red-700 underline ml-2 shrink-0"
+                    class="min-h-[36px] px-2 text-xs font-semibold text-red-600 hover:text-red-700 underline shrink-0 cursor-pointer"
                   >
                     Hapus Foto
                   </button>
@@ -376,7 +434,7 @@
                   id="previewGambar"
                   src=""
                   alt="Pratinjau foto bukti pelanggaran trotoar"
-                  class="w-full max-h-64 object-cover rounded-xl border border-slate-200 bg-white"
+                  class="w-full max-h-64 sm:max-h-72 object-contain sm:object-cover rounded-xl border border-slate-200 bg-white"
                 />
               </div>
 
@@ -388,26 +446,35 @@
 
             <!-- Waktu Kejadian & Instansi Tujuan -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="waktuKejadian" class="block text-sm font-bold text-slate-800 mb-1.5">
-                  Waktu Kejadian
-                </label>
+              <div class="min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="waktuKejadian" class="block text-sm font-bold text-slate-800">
+                    Waktu Kejadian
+                  </label>
+                  <button
+                    type="button"
+                    id="btnWaktuSekarang"
+                    class="text-xs font-semibold text-brandNavy-700 hover:text-brandNavy-950 underline cursor-pointer shrink-0"
+                  >
+                    Isi waktu kini
+                  </button>
+                </div>
                 <input
                   type="datetime-local"
                   id="waktuKejadian"
                   name="waktuKejadian"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                  class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
                 />
               </div>
 
-              <div>
+              <div class="min-w-0">
                 <label for="instansiTujuan" class="block text-sm font-bold text-slate-800 mb-1.5">
                   Instansi Tujuan <span class="text-red-600">*</span>
                 </label>
                 <select
                   id="instansiTujuan"
                   name="instansiTujuan"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                  class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
                 >
                   <option value="Satpol PP">Satpol PP</option>
                   <option value="Dinas Perhubungan">Dinas Perhubungan</option>
@@ -425,30 +492,30 @@
                 name="catatanSingkat"
                 rows="3"
                 placeholder="Contoh: Sekitar 8 sepeda motor terparkir memblokir seluruh lebar trotoar sehingga pejalan kaki harus turun ke jalur kendaraan."
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brandNavy-800 focus:border-brandNavy-800"
               ></textarea>
             </div>
 
             <!-- Pesan Status / Notifikasi Form -->
-            <div id="formBanner" class="hidden rounded-xl p-3.5 text-xs sm:text-sm font-medium border"></div>
+            <div id="formBanner" role="status" aria-live="polite" class="hidden rounded-xl p-3.5 text-xs sm:text-sm font-medium border space-y-2.5"></div>
 
             <!-- Tombol Aksi -->
             <div class="flex flex-col sm:flex-row gap-3 pt-1">
               <button
                 type="submit"
                 id="btnKirimWa"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition-colors shadow-sm cursor-pointer"
+                class="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 text-sm font-extrabold transition-colors shadow-sm cursor-pointer"
               >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
-                Kirim Laporan via WhatsApp
+                <span>Kirim Laporan via WhatsApp</span>
               </button>
 
               <button
                 type="button"
                 id="btnSimpanDrafSaja"
-                class="px-4 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold border border-slate-300 transition-colors cursor-pointer"
+                class="inline-flex items-center justify-center min-h-[48px] px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 text-sm font-semibold border border-slate-300 transition-colors cursor-pointer"
               >
                 Simpan Draf Lokal
               </button>
@@ -456,16 +523,16 @@
           </form>
 
           <!-- Kolom Pratinjau Teks Laporan Otomatis -->
-          <aside class="lg:col-span-5 bg-brandNavy-950 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
-              <div>
+          <aside class="lg:col-span-5 lg:sticky lg:top-24 min-w-0 bg-brandNavy-950 text-white rounded-2xl p-4 sm:p-6 border border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div class="min-w-0">
                 <h3 class="text-base font-bold text-white">Pratinjau Pesan Laporan</h3>
                 <p class="text-xs text-slate-400">Otomatis diperbarui saat Anda mengisi form</p>
               </div>
               <button
                 type="button"
                 id="btnSalinTeks"
-                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
+                class="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer shrink-0"
               >
                 Salin Teks
               </button>
@@ -473,7 +540,7 @@
 
             <pre
               id="pratinjauPesan"
-              class="whitespace-pre-wrap break-words rounded-xl bg-slate-900/90 border border-slate-800 p-4 text-xs sm:text-sm text-slate-100 leading-relaxed font-sans min-h-[240px]"
+              class="whitespace-pre-wrap wrap-anywhere rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 sm:p-4 text-xs sm:text-sm text-slate-100 leading-relaxed font-sans min-h-[200px] sm:min-h-[240px] max-h-[380px] lg:max-h-[460px] overflow-y-auto"
             ></pre>
 
             <div id="areaTautanWa" class="hidden space-y-2 pt-1">
@@ -486,52 +553,70 @@
     </section>
 
     <!-- Ringkasan / Riwayat Draf Laporan Lokal -->
-    <section id="riwayat" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
+    <section id="riwayat" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-1.5">
-          <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Sesi Perangkat Saat Ini</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <div class="space-y-1.5 min-w-0">
+          <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Penyimpanan Browser Perangkat Ini</span>
+          <h2 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             Ringkasan Draf Laporan Lokal
           </h2>
-          <p class="text-sm text-slate-600 max-w-2xl">
-            Menampilkan draf laporan yang baru disusun di sesi/perangkat ini untuk memudahkan pengecekan saat presentasi atau simulasi. Data hanya tersimpan sementara di memori/browser lokal perangkat ini, bukan di server pusat.
+          <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">
+            Menampilkan draf laporan yang disusun di perangkat ini untuk memudahkan pengecekan saat presentasi atau simulasi. Data hanya tersimpan secara lokal di browser perangkat ini, bukan di server pusat.
           </p>
         </div>
 
         <button
           type="button"
           id="btnHapusSemuaDraf"
-          class="hidden px-4 py-2.5 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition-colors w-fit cursor-pointer"
+          class="hidden inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition-colors w-full sm:w-fit shrink-0 cursor-pointer"
         >
-          Bersihkan Draf Sesi Ini
+          Bersihkan Semua Draf
         </button>
       </div>
 
-      <div id="daftarDrafKosong" class="bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2">
-        <p class="text-sm font-semibold text-slate-800">Belum ada draf laporan pada sesi ini.</p>
+      <div id="daftarDrafKosong" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 text-center space-y-2">
+        <p class="text-sm font-semibold text-slate-800">Belum ada draf laporan pada perangkat ini.</p>
         <p class="text-xs sm:text-sm text-slate-500">
           Isi dan kirim atau simpan draf pada form di atas untuk melihat ringkasannya di sini.
         </p>
       </div>
 
-      <div id="daftarDrafGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
+      <div id="daftarDrafGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 hidden"></div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="bg-brandNavy-950 text-slate-300 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
-      <div>
-        <p class="font-bold text-white">Ruang Jalan Kita — Proyek Tugas Mata Kuliah Hukum</p>
-        <p class="text-slate-400 mt-0.5">
-          Fokus pada hak pejalan kaki, ketertiban umum, serta koordinasi pelaporan kepada Satpol PP dan Dinas Perhubungan.
-        </p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="logo.png"
+          alt="Logo Ruang Jalan Kita"
+          class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-amber-400/40"
+          onerror="this.classList.add('hidden')"
+        />
+        <div class="min-w-0">
+          <p class="font-bold text-white">Ruang Jalan Kita — Proyek Tugas Mata Kuliah Hukum</p>
+          <p class="text-slate-400 mt-1 leading-relaxed">
+            Fokus pada hak pejalan kaki, ketertiban umum, serta koordinasi pelaporan kepada Satpol PP dan Dinas Perhubungan.
+          </p>
+        </div>
       </div>
-      <div class="text-slate-400 text-xs">
-        Draf laporan bersifat lokal di perangkat pengguna (tanpa penyimpanan server permanen).
+      <div class="text-slate-400 text-xs shrink-0">
+        Draf laporan bersifat lokal di browser perangkat pengguna (tanpa penyimpanan server permanen).
       </div>
     </div>
   </footer>
+
+  <!-- Toast Notifikasi Mengambang (Responsif di semua perangkat) -->
+  <div
+    id="toastNotif"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-sm z-50 opacity-0 translate-y-2 transition-all duration-200 pb-[env(safe-area-inset-bottom)]"
+  >
+    <div id="toastInner" class="pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border bg-brandNavy-950 text-white border-slate-700"></div>
+  </div>
 
   <script>
     (function () {
@@ -541,14 +626,17 @@
       // PENGATURAN NOMOR WHATSAPP TUJUAN (Ubah langsung di sini, format 628...)
       // =========================================================================
       const NOMOR_WA_TUJUAN = {
-        satpolPP: '6281234567890', // Ganti dengan nomor WhatsApp resmi / uji coba Satpol PP
-        dishub: '6281234567891',   // Ganti dengan nomor WhatsApp resmi / uji coba Dishub
+        satpolPP: '6282225493403', // Ganti dengan nomor WhatsApp resmi / uji coba Satpol PP
+        dishub: '6282274155079',   // Ganti dengan nomor WhatsApp resmi / uji coba Dishub
       };
 
-      // Penyimpanan draf lokal sementara untuk sesi/perangkat saat ini
-      const drafLaporanSesi = [];
+      const STORAGE_KEY = 'ruangJalanKita_drafLokal_v1';
+
+      // Penyimpanan draf lokal sementara (memakai localStorage dengan fallback memori)
+      let drafLaporanSesi = muatDrafDariStorage();
 
       // Elemen DOM utama
+      const siteHeader = document.getElementById('siteHeader');
       const btnMobileMenu = document.getElementById('btnMobileMenu');
       const mobileNav = document.getElementById('mobileNav');
       const iconHamburger = document.getElementById('iconHamburger');
@@ -563,10 +651,12 @@
       const koordinatEl = document.getElementById('koordinatMaps');
       const fotoEl = document.getElementById('fotoBukti');
       const waktuEl = document.getElementById('waktuKejadian');
+      const btnWaktuSekarang = document.getElementById('btnWaktuSekarang');
       const instansiEl = document.getElementById('instansiTujuan');
       const catatanEl = document.getElementById('catatanSingkat');
 
       const btnAmbilLokasi = document.getElementById('btnAmbilLokasi');
+      const labelAmbilLokasi = document.getElementById('labelAmbilLokasi');
       const statusLokasi = document.getElementById('statusLokasi');
 
       const previewContainer = document.getElementById('previewContainer');
@@ -589,14 +679,69 @@
       const daftarDrafGrid = document.getElementById('daftarDrafGrid');
       const btnHapusSemuaDraf = document.getElementById('btnHapusSemuaDraf');
 
+      const toastNotif = document.getElementById('toastNotif');
+      const toastInner = document.getElementById('toastInner');
+      let toastTimer = null;
+
+      function muatDrafDariStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function simpanDrafKeStorage() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(drafLaporanSesi));
+        } catch (err) {
+          // Abaikan jika browser membatasi localStorage (misal mode privat ketat)
+        }
+      }
+
+      function tampilkanToast(pesan, tipe) {
+        if (!toastNotif || !toastInner) return;
+        toastInner.className = 'pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border';
+        if (tipe === 'error') {
+          toastInner.classList.add('bg-red-900', 'text-white', 'border-red-700');
+        } else if (tipe === 'success') {
+          toastInner.classList.add('bg-emerald-900', 'text-white', 'border-emerald-700');
+        } else {
+          toastInner.classList.add('bg-brandNavy-950', 'text-white', 'border-slate-700');
+        }
+        toastInner.textContent = pesan;
+        toastNotif.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toastNotif.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastNotif.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          toastNotif.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
       // Mengatur tampil/sembunyi input jenis pelanggaran manual saat memilih "Lainnya"
       function sinkronkanInputJenisLainnya() {
         const isLainnya = jenisEl.value === 'Lainnya';
         wrapJenisLainnya.classList.toggle('hidden', !isLainnya);
         if (!isLainnya) {
           jenisLainnyaEl.value = '';
-          errJenisLainnya.classList.add('hidden');
-          jenisLainnyaEl.classList.remove('border-red-500');
+          setFieldError(jenisLainnyaEl, errJenisLainnya, false);
+        }
+      }
+
+      function setFieldError(inputEl, errorEl, hasError) {
+        if (hasError) {
+          errorEl.classList.remove('hidden');
+          inputEl.classList.add('border-red-500');
+          inputEl.setAttribute('aria-invalid', 'true');
+        } else {
+          errorEl.classList.add('hidden');
+          inputEl.classList.remove('border-red-500');
+          inputEl.removeAttribute('aria-invalid');
         }
       }
 
@@ -616,13 +761,13 @@
         return pilihan;
       }
 
-      // Mengisi nilai awal waktu kejadian ke waktu lokal saat ini
-      function setDefaultWaktu() {
+      // Mengisi nilai waktu kejadian ke waktu lokal saat ini
+      function setDefaultWaktu(forceUpdate) {
         try {
           const now = new Date();
           const offsetMs = now.getTimezoneOffset() * 60000;
           const localIso = new Date(now.getTime() - offsetMs).toISOString().slice(0, 16);
-          if (!waktuEl.value) {
+          if (forceUpdate || !waktuEl.value) {
             waktuEl.value = localIso;
           }
         } catch (err) {
@@ -651,8 +796,28 @@
         });
       });
 
-      // Menampilkan banner notifikasi di dalam form
-      function tampilkanBanner(tipe, pesan) {
+      // Tutup menu mobile saat klik di luar header, tekan Escape, atau layar membesar ke desktop
+      document.addEventListener('click', function (event) {
+        if (!mobileNav.classList.contains('hidden') && !siteHeader.contains(event.target)) {
+          toggleMobileMenu(true);
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !mobileNav.classList.contains('hidden')) {
+          toggleMobileMenu(true);
+          btnMobileMenu.focus();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 768 && !mobileNav.classList.contains('hidden')) {
+          toggleMobileMenu(true);
+        }
+      });
+
+      // Menampilkan banner notifikasi di dalam form (dengan opsi tautan aksi cepat)
+      function tampilkanBanner(tipe, pesan, extraLinks) {
         formBanner.classList.remove(
           'hidden',
           'bg-red-50',
@@ -674,12 +839,29 @@
           formBanner.classList.add('bg-amber-50', 'text-amber-950', 'border-amber-300');
         }
 
-        formBanner.textContent = pesan;
+        let html = '<p>' + escapeHtml(pesan) + '</p>';
+        if (Array.isArray(extraLinks) && extraLinks.length > 0) {
+          html += '<div class="flex flex-col xs:flex-row flex-wrap gap-2 pt-1">';
+          html += extraLinks
+            .map(function (item) {
+              return (
+                '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" ' +
+                'class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg bg-brandNavy-900 hover:bg-brandNavy-800 text-amber-300 text-xs font-bold transition-colors">' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+                '<span>↗</span>' +
+                '</a>'
+              );
+            })
+            .join('');
+          html += '</div>';
+        }
+
+        formBanner.innerHTML = html;
       }
 
       function sembunyikanBanner() {
         formBanner.classList.add('hidden');
-        formBanner.textContent = '';
+        formBanner.innerHTML = '';
       }
 
       // Memformat input koordinat atau URL Google Maps agar lebih informatif di teks laporan
@@ -689,9 +871,13 @@
 
         const coordMatch = trimmed.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
         if (coordMatch) {
-          const lat = coordMatch[1];
-          const lng = coordMatch[2];
-          return lat + ', ' + lng + ' (https://www.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + ')';
+          const latNum = parseFloat(coordMatch[1]);
+          const lngNum = parseFloat(coordMatch[2]);
+          if (latNum >= -90 && latNum <= 90 && lngNum >= -180 && lngNum <= 180) {
+            const lat = coordMatch[1];
+            const lng = coordMatch[2];
+            return lat + ', ' + lng + ' (https://www.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + ')';
+          }
         }
         return trimmed;
       }
@@ -737,7 +923,11 @@
       }
 
       function perbaruiPratinjau() {
-        pratinjauPesan.textContent = susunPesanLaporan();
+        const pesanTeks = susunPesanLaporan();
+        pratinjauPesan.textContent = pesanTeks;
+        if (!areaTautanWa.classList.contains('hidden')) {
+          perbaruiTautanWa(pesanTeks);
+        }
       }
 
       // Membersihkan nomor telepon menjadi digit saja untuk wa.me
@@ -764,6 +954,7 @@
 
         btnAmbilLokasi.disabled = true;
         btnAmbilLokasi.classList.add('opacity-70');
+        labelAmbilLokasi.textContent = 'Mengambil Lokasi...';
         statusLokasi.textContent = 'Mengambil koordinat lokasi saat ini...';
 
         navigator.geolocation.getCurrentPosition(
@@ -777,6 +968,7 @@
               lat + ', ' + lng + ' (akurasi ±' + acc + ' m). Anda juga dapat menambahkan link Google Maps atau patokan jalan.';
             btnAmbilLokasi.disabled = false;
             btnAmbilLokasi.classList.remove('opacity-70');
+            labelAmbilLokasi.textContent = 'Ambil Lokasi Saat Ini';
             perbaruiPratinjau();
           },
           function (error) {
@@ -794,6 +986,7 @@
               'Gunakan input manual di atas untuk mengetik koordinat atau menyalin tautan dari Google Maps.';
             btnAmbilLokasi.disabled = false;
             btnAmbilLokasi.classList.remove('opacity-70');
+            labelAmbilLokasi.textContent = 'Ambil Lokasi Saat Ini';
             perbaruiPratinjau();
           },
           {
@@ -813,7 +1006,7 @@
           return;
         }
 
-        if (!file.type.startsWith('image/')) {
+        if (!file.type || !file.type.startsWith('image/')) {
           resetPratinjauFoto();
           tampilkanBanner('error', 'Harap pilih berkas gambar (JPG, PNG, atau WEBP) untuk foto bukti.');
           perbaruiPratinjau();
@@ -828,6 +1021,10 @@
             namaFileFoto.textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
             previewContainer.classList.remove('hidden');
           }
+        };
+        reader.onerror = function () {
+          resetPratinjauFoto();
+          tampilkanBanner('error', 'Gagal membaca berkas gambar. Silakan pilih ulang foto dari perangkat.');
         };
         reader.readAsDataURL(file);
         perbaruiPratinjau();
@@ -845,41 +1042,68 @@
         perbaruiPratinjau();
       });
 
-      // Validasi input wajib form
+      btnWaktuSekarang.addEventListener('click', function () {
+        setDefaultWaktu(true);
+        perbaruiPratinjau();
+        tampilkanToast('Waktu kejadian diperbarui ke waktu saat ini.', 'info');
+      });
+
+      // Validasi input wajib form + fokus otomatis ke kolom bermasalah pertama
       function validasiForm() {
-        let valid = true;
+        let firstInvalidEl = null;
 
         if (!jenisEl.value.trim()) {
-          errJenis.classList.remove('hidden');
-          jenisEl.classList.add('border-red-500');
-          valid = false;
+          setFieldError(jenisEl, errJenis, true);
+          firstInvalidEl = firstInvalidEl || jenisEl;
         } else {
-          errJenis.classList.add('hidden');
-          jenisEl.classList.remove('border-red-500');
+          setFieldError(jenisEl, errJenis, false);
         }
 
         if (jenisEl.value.trim() === 'Lainnya' && !jenisLainnyaEl.value.trim()) {
-          errJenisLainnya.classList.remove('hidden');
-          jenisLainnyaEl.classList.add('border-red-500');
-          valid = false;
+          setFieldError(jenisLainnyaEl, errJenisLainnya, true);
+          firstInvalidEl = firstInvalidEl || jenisLainnyaEl;
         } else {
-          errJenisLainnya.classList.add('hidden');
-          jenisLainnyaEl.classList.remove('border-red-500');
+          setFieldError(jenisLainnyaEl, errJenisLainnya, false);
         }
 
         if (!lokasiEl.value.trim()) {
-          errLokasi.classList.remove('hidden');
-          lokasiEl.classList.add('border-red-500');
-          valid = false;
+          setFieldError(lokasiEl, errLokasi, true);
+          firstInvalidEl = firstInvalidEl || lokasiEl;
         } else {
-          errLokasi.classList.add('hidden');
-          lokasiEl.classList.remove('border-red-500');
+          setFieldError(lokasiEl, errLokasi, false);
         }
 
-        return valid;
+        if (firstInvalidEl) {
+          firstInvalidEl.focus({ preventScroll: true });
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return false;
+        }
+
+        return true;
       }
 
-      // Menyimpan draf ke daftar sesi lokal dan merender ulang tampilan
+      // Hapus pesan error secara real-time saat pengguna memperbaiki input
+      jenisEl.addEventListener('change', function () {
+        if (jenisEl.value.trim()) {
+          setFieldError(jenisEl, errJenis, false);
+        }
+        sinkronkanInputJenisLainnya();
+        perbaruiPratinjau();
+      });
+
+      jenisLainnyaEl.addEventListener('input', function () {
+        if (jenisLainnyaEl.value.trim()) {
+          setFieldError(jenisLainnyaEl, errJenisLainnya, false);
+        }
+      });
+
+      lokasiEl.addEventListener('input', function () {
+        if (lokasiEl.value.trim()) {
+          setFieldError(lokasiEl, errLokasi, false);
+        }
+      });
+
+      // Menyimpan draf ke daftar lokal dan merender ulang tampilan
       function simpanKeDrafSesi(pesanTeks, statusPengiriman) {
         const item = {
           id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
@@ -897,6 +1121,7 @@
         };
 
         drafLaporanSesi.unshift(item);
+        simpanDrafKeStorage();
         renderDaftarDraf();
       }
 
@@ -927,26 +1152,28 @@
                 : 'bg-amber-100 text-amber-900';
 
             return (
-              '<article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">' +
-              '<div class="space-y-2.5">' +
-              '<div class="flex items-center justify-between gap-2">' +
+              '<article class="min-w-0 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">' +
+              '<div class="space-y-2.5 min-w-0">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
               '<span class="px-2.5 py-1 rounded-lg text-xs font-bold ' + badgeClass + '">' +
               escapeHtml(item.status) +
               '</span>' +
               '<span class="text-xs text-slate-400">Jam ' + escapeHtml(item.dibuatPada) + '</span>' +
               '</div>' +
-              '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(item.jenis) + '</h3>' +
-              '<p class="text-xs sm:text-sm text-slate-700"><strong class="text-slate-900">Pelapor:</strong> ' + escapeHtml(item.pelapor) + '</p>' +
-              '<p class="text-xs sm:text-sm text-slate-700"><strong class="text-slate-900">Lokasi:</strong> ' + escapeHtml(item.lokasi) + '</p>' +
-              '<p class="text-xs text-slate-600"><strong class="text-slate-800">Koordinat/Maps:</strong> ' + escapeHtml(item.koordinat) + '</p>' +
-              '<p class="text-xs text-slate-600"><strong class="text-slate-800">Tujuan:</strong> ' + escapeHtml(item.instansi) + '</p>' +
-              '<p class="text-xs text-slate-600"><strong class="text-slate-800">Foto:</strong> ' + escapeHtml(item.namaFoto) + '</p>' +
+              '<h3 class="text-base font-bold text-slate-900 wrap-anywhere">' + escapeHtml(item.jenis) + '</h3>' +
+              '<p class="text-xs sm:text-sm text-slate-700 wrap-anywhere"><strong class="text-slate-900">Pelapor:</strong> ' + escapeHtml(item.pelapor) + '</p>' +
+              '<p class="text-xs sm:text-sm text-slate-700 wrap-anywhere"><strong class="text-slate-900">Lokasi:</strong> ' + escapeHtml(item.lokasi) + '</p>' +
+              '<p class="text-xs text-slate-600 wrap-anywhere"><strong class="text-slate-800">Koordinat/Maps:</strong> ' + escapeHtml(item.koordinat) + '</p>' +
+              '<p class="text-xs text-slate-600 wrap-anywhere"><strong class="text-slate-800">Tujuan:</strong> ' + escapeHtml(item.instansi) + '</p>' +
+              '<p class="text-xs text-slate-600 wrap-anywhere"><strong class="text-slate-800">Foto:</strong> ' + escapeHtml(item.namaFoto) + '</p>' +
               '</div>' +
-              '<div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">' +
-              '<button type="button" data-copy-id="' + escapeHtml(item.id) + '" class="btn-salin-draf text-xs font-semibold text-brandNavy-800 hover:text-brandNavy-950 underline cursor-pointer">' +
+              '<div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">' +
+              '<button type="button" data-copy-id="' + escapeHtml(item.id) + '" class="btn-salin-draf min-h-[36px] text-xs font-semibold text-brandNavy-800 hover:text-brandNavy-950 underline cursor-pointer">' +
               'Salin Teks Laporan' +
               '</button>' +
-              '<span class="text-[11px] text-slate-400">Draf lokal sesi</span>' +
+              '<button type="button" data-delete-id="' + escapeHtml(item.id) + '" class="btn-hapus-draf min-h-[36px] text-xs font-semibold text-red-600 hover:text-red-700 cursor-pointer">' +
+              'Hapus' +
+              '</button>' +
               '</div>' +
               '</article>'
             );
@@ -964,16 +1191,30 @@
             }
           });
         });
+
+        daftarDrafGrid.querySelectorAll('.btn-hapus-draf').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-delete-id');
+            drafLaporanSesi = drafLaporanSesi.filter(function (d) {
+              return d.id !== id;
+            });
+            simpanDrafKeStorage();
+            renderDaftarDraf();
+            tampilkanToast('Satu draf laporan dihapus.', 'info');
+          });
+        });
       }
 
       btnHapusSemuaDraf.addEventListener('click', function () {
-        drafLaporanSesi.length = 0;
+        drafLaporanSesi = [];
+        simpanDrafKeStorage();
         renderDaftarDraf();
-        tampilkanBanner('info', 'Semua draf laporan pada sesi perangkat ini telah dibersihkan.');
+        tampilkanBanner('info', 'Semua draf laporan lokal pada perangkat ini telah dibersihkan.');
+        tampilkanToast('Semua draf lokal berhasil dibersihkan.', 'info');
       });
 
       // Menyusun tautan WhatsApp sesuai pilihan instansi dari konstanta NOMOR_WA_TUJUAN
-      function perbaruiTautanWa(pesanTeks) {
+      function buatDaftarLinkWa(pesanTeks) {
         const tujuan = instansiEl.value;
         const links = [];
 
@@ -997,12 +1238,17 @@
             url: buatUrlWa(NOMOR_WA_TUJUAN.dishub, pesanTeks),
           });
         }
+        return links;
+      }
+
+      function perbaruiTautanWa(pesanTeks) {
+        const links = buatDaftarLinkWa(pesanTeks);
 
         daftarLinkWa.innerHTML = links
           .map(function (item) {
             return (
               '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" ' +
-              'class="inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">' +
+              'class="inline-flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">' +
               '<span>' + escapeHtml(item.label) + '</span>' +
               '<span>Buka ↗</span>' +
               '</a>'
@@ -1029,14 +1275,33 @@
         const links = perbaruiTautanWa(pesanTeks);
         simpanKeDrafSesi(pesanTeks, 'Tautan WA Dibuka');
 
+        let popupTerblokir = false;
         if (links.length > 0) {
-          window.open(links[0].url, '_blank', 'noopener,noreferrer');
+          const opened = window.open(links[0].url, '_blank', 'noopener,noreferrer');
+          if (!opened) {
+            popupTerblokir = true;
+          }
         }
 
-        tampilkanBanner(
-          'success',
-          'Laporan disusun dan tautan WhatsApp dibuka. Jika memilih "Keduanya", gunakan tombol kedua di panel pratinjau untuk mengirim ke instansi lainnya, lalu lampirkan foto bukti secara manual di chat WhatsApp.'
-        );
+        if (popupTerblokir) {
+          tampilkanBanner(
+            'info',
+            'Browser menahan tab baru otomatis. Tekan tombol WhatsApp di bawah ini untuk membuka chat laporan, lalu lampirkan foto bukti secara manual.',
+            links
+          );
+        } else if (links.length > 1) {
+          tampilkanBanner(
+            'success',
+            'Laporan disusun dan WhatsApp pertama dibuka. Karena memilih "Keduanya", gunakan tombol di bawah untuk mengirim ke instansi kedua, lalu lampirkan foto bukti secara manual.',
+            links
+          );
+        } else {
+          tampilkanBanner(
+            'success',
+            'Laporan disusun dan tautan WhatsApp dibuka. Silakan lampirkan foto bukti secara manual di chat WhatsApp.',
+            links
+          );
+        }
       });
 
       // Simpan draf lokal tanpa membuka tab baru
@@ -1049,10 +1314,15 @@
 
         const pesanTeks = susunPesanLaporan();
         pratinjauPesan.textContent = pesanTeks;
-        perbaruiTautanWa(pesanTeks);
+        const links = perbaruiTautanWa(pesanTeks);
         simpanKeDrafSesi(pesanTeks, 'Tersimpan di Draf Lokal');
 
-        tampilkanBanner('info', 'Draf laporan disimpan ke ringkasan lokal sesi ini. Anda dapat meninjaunya pada bagian Ringkasan Draf Laporan Lokal.');
+        tampilkanBanner(
+          'info',
+          'Draf laporan disimpan ke ringkasan lokal perangkat ini. Anda juga dapat langsung membuka WhatsApp melalui tombol di bawah.',
+          links
+        );
+        tampilkanToast('Draf laporan disimpan secara lokal.', 'success');
       });
 
       // Fungsi salin clipboard dengan fallback execCommand
@@ -1063,7 +1333,7 @@
           navigator.clipboard
             .writeText(teks)
             .then(function () {
-              tampilkanBanner('success', pesanSukses);
+              tampilkanToast(pesanSukses, 'success');
             })
             .catch(function () {
               salinFallback(teks, pesanSukses);
@@ -1083,9 +1353,9 @@
         helper.select();
         try {
           document.execCommand('copy');
-          tampilkanBanner('success', pesanSukses);
+          tampilkanToast(pesanSukses, 'success');
         } catch (err) {
-          tampilkanBanner('error', 'Gagal menyalin teks otomatis. Silakan salin manual dari kotak pratinjau.');
+          tampilkanToast('Gagal menyalin teks otomatis. Salin manual dari kotak pratinjau.', 'error');
         } finally {
           document.body.removeChild(helper);
         }
@@ -1093,12 +1363,6 @@
 
       btnSalinTeks.addEventListener('click', function () {
         salinKeClipboard(susunPesanLaporan(), 'Teks pratinjau laporan berhasil disalin.');
-      });
-
-      // Sinkronkan field manual "Lainnya" saat dropdown berubah
-      jenisEl.addEventListener('change', function () {
-        sinkronkanInputJenisLainnya();
-        perbaruiPratinjau();
       });
 
       // Update pratinjau secara real-time saat form diubah
@@ -1109,7 +1373,7 @@
 
       // Inisialisasi awal
       sinkronkanInputJenisLainnya();
-      setDefaultWaktu();
+      setDefaultWaktu(false);
       perbaruiPratinjau();
       renderDaftarDraf();
     })();
