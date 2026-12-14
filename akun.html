@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081224" />
+  <title>Pengaturan Akun — Ruang Jalan Kita</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: { xs: '400px' },
+          colors: {
+            brandNavy: { 950: '#081224', 900: '#0f203d', 800: '#16315c', 700: '#1e427a' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="akunBody" class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+  <!-- Header Pengaturan Akun -->
+  <header id="akunHeader" class="rjk-header border-b-2 border-amber-400/50">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <img id="akunLogoImg" src="logo.jpg" alt="Logo Ruang Jalan Kita" class="rjk-brand-logo" />
+        <div class="min-w-0">
+          <span class="block text-sm xs:text-base font-extrabold tracking-tight truncate">Pengaturan Akun</span>
+          <span id="akunHeaderSub" class="hidden sm:block text-xs text-slate-300 truncate">Kelola Profil, Email &amp; Kata Sandi</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="btnBackDashboard" href="dashboard.html" class="inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">
+          ← Dashboard
+        </a>
+        <button type="button" id="btnLogout" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Skeleton Screen Pengaturan Akun -->
+  <div id="akunSkeleton" class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8" aria-hidden="true">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-4 space-y-4">
+        <div class="rjk-hero-bg rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="rjk-skeleton-dark w-14 h-14 rounded-2xl shrink-0"></div>
+            <div class="space-y-2 flex-1">
+              <div class="rjk-skeleton-dark h-4 w-20"></div>
+              <div class="rjk-skeleton-dark h-5 w-36"></div>
+              <div class="rjk-skeleton-dark h-3 w-44"></div>
+            </div>
+          </div>
+          <div class="rjk-skeleton-dark h-16 rounded-xl"></div>
+        </div>
+        <div class="rjk-card-light p-3 space-y-2">
+          <div class="rjk-skeleton h-10 rounded-xl"></div>
+          <div class="rjk-skeleton h-10 rounded-xl"></div>
+          <div class="rjk-skeleton h-10 rounded-xl"></div>
+        </div>
+      </div>
+      <div class="lg:col-span-8 space-y-6">
+        <div class="rjk-card-light p-5 sm:p-6 space-y-4">
+          <div class="rjk-skeleton h-6 w-48"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="rjk-skeleton h-11 rounded-xl"></div><div class="rjk-skeleton h-11 rounded-xl"></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="rjk-skeleton h-11 rounded-xl"></div><div class="rjk-skeleton h-11 rounded-xl"></div></div>
+          <div class="rjk-skeleton h-20 rounded-xl"></div>
+        </div>
+        <div class="rjk-card-light p-5 sm:p-6 space-y-4">
+          <div class="rjk-skeleton h-6 w-44"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="rjk-skeleton h-11 rounded-xl"></div><div class="rjk-skeleton h-11 rounded-xl"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="akunMain" class="hidden flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Kiri: Ringkasan Akun & Navigasi Cepat -->
+      <aside class="lg:col-span-4 space-y-4 min-w-0 lg:sticky lg:top-24">
+        <div id="profileHeroCard" class="rjk-hero-bg text-white rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="avatarInitials" class="w-14 h-14 rounded-2xl bg-amber-400 text-slate-950 text-lg font-extrabold flex items-center justify-center shrink-0 shadow">
+              U
+            </div>
+            <div class="min-w-0">
+              <span id="akunRoleBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[11px] font-extrabold">Pelapor</span>
+              <h1 id="summaryName" class="text-lg font-extrabold tracking-tight truncate mt-1">Memuat...</h1>
+              <p id="summaryEmail" class="text-xs text-slate-300 truncate">-</p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/15 pt-3.5 space-y-1.5 text-xs text-slate-200 wrap-anywhere">
+            <p><span class="text-slate-400">Nomor HP / WA:</span> <strong id="summaryPhone" class="text-white">-</strong></p>
+            <p><span class="text-slate-400">Wilayah:</span> <strong id="summaryRegion" class="text-white">-</strong></p>
+            <p><span class="text-slate-400">Unit / Profesi:</span> <strong id="summaryUnit" class="text-white">-</strong></p>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Pengaturan Akun" class="rjk-card-light p-3 space-y-1 text-xs sm:text-sm font-semibold">
+          <a href="#secProfil" class="flex items-center gap-2.5 min-h-[42px] px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-800">
+            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <span>Profil &amp; Data Diri</span>
+          </a>
+          <a href="#secEmail" class="flex items-center gap-2.5 min-h-[42px] px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-800">
+            <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>
+            <span>Ubah Alamat Email</span>
+          </a>
+          <a href="#secPassword" class="flex items-center gap-2.5 min-h-[42px] px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-800">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span>Ubah Kata Sandi (Password)</span>
+          </a>
+          <div class="border-t border-slate-100 pt-2 mt-2 space-y-1">
+            <a id="sideBackDashboard" href="dashboard.html" class="flex items-center gap-2 min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-brandNavy-900 font-bold">
+              ← Kembali ke Dashboard
+            </a>
+            <a id="sidePublicLink" href="index.html" class="flex items-center gap-2 min-h-[42px] px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-600">
+              Buka Halaman Publik
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Kolom Kanan: 3 Form Pengaturan -->
+      <div class="lg:col-span-8 space-y-6 min-w-0">
+        <!-- 1. Form Profil & Data Lainnya -->
+        <section id="secProfil" class="scroll-mt-24 rjk-card-light p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-extrabold text-slate-900">Profil &amp; Data Akun</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Perbarui nama tampilan, nomor telepon/WhatsApp, wilayah, dan data pelengkap akun Anda.</p>
+          </div>
+
+          <form id="formProfile" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="profName" class="block text-sm font-bold text-slate-800 mb-1.5">Nama Lengkap <span class="text-red-600">*</span></label>
+                <input type="text" id="profName" required placeholder="Nama lengkap Anda" class="rjk-input" />
+                <p id="hintProfName" class="hidden mt-1 text-xs font-medium"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">Peran Akun (Otomatis Sistem)</label>
+                <input type="text" id="profRoleReadonly" readonly class="rjk-input bg-slate-100 text-slate-600 cursor-not-allowed" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="profPhone" class="block text-sm font-bold text-slate-800 mb-1.5">Nomor HP / WhatsApp</label>
+                <input type="tel" id="profPhone" inputmode="tel" placeholder="Contoh: 081234567890" class="rjk-input" />
+                <p id="hintProfPhone" class="hidden mt-1 text-xs font-medium"></p>
+              </div>
+              <div>
+                <label id="lblRegion" for="profRegion" class="block text-sm font-bold text-slate-800 mb-1.5">Kota / Wilayah Domisili</label>
+                <input type="text" id="profRegion" placeholder="Contoh: Kota Yogyakarta" class="rjk-input" />
+              </div>
+            </div>
+
+            <div>
+              <label id="lblUnit" for="profUnit" class="block text-sm font-bold text-slate-800 mb-1.5">Profesi / Keterangan</label>
+              <input type="text" id="profUnit" placeholder="Contoh: Mahasiswa / Warga / Regu Patroli" class="rjk-input" />
+            </div>
+
+            <div>
+              <label id="lblAddress" for="profAddress" class="block text-sm font-bold text-slate-800 mb-1.5">Alamat Lengkap / Lokasi Pos</label>
+              <textarea id="profAddress" rows="2" placeholder="Masukkan alamat domisili atau alamat pos instansi..." class="rjk-input"></textarea>
+            </div>
+
+            <div>
+              <label for="profBio" class="block text-sm font-bold text-slate-800 mb-1.5">Catatan Tambahan</label>
+              <textarea id="profBio" rows="2" placeholder="Informasi tambahan terkait akun atau unit tugas..." class="rjk-input"></textarea>
+            </div>
+
+            <div id="profileBanner" class="hidden rounded-xl p-3 text-xs font-medium border"></div>
+
+            <div class="flex justify-end">
+              <button type="submit" id="btnSaveProfile" class="rjk-btn-primary text-xs sm:text-sm w-full sm:w-auto">
+                Simpan Perubahan Profil
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Form Ubah Alamat Email -->
+        <section id="secEmail" class="scroll-mt-24 rjk-card-light p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-extrabold text-slate-900">Ubah Alamat Email</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Email digunakan untuk masuk (login) dan menerima notifikasi autentikasi akun.</p>
+          </div>
+
+          <form id="formEmail" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-slate-800 mb-1.5">Email Saat Ini</label>
+                <input type="email" id="currentEmailReadonly" readonly class="rjk-input bg-slate-100 text-slate-600 cursor-not-allowed" />
+              </div>
+              <div>
+                <label for="newEmailInput" class="block text-sm font-bold text-slate-800 mb-1.5">Email Baru <span class="text-red-600">*</span></label>
+                <input type="email" id="newEmailInput" inputmode="email" required placeholder="emailbaru@domain.com" class="rjk-input" />
+                <p id="hintNewEmail" class="hidden mt-1 text-xs font-medium"></p>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Catatan: Jika verifikasi email perubahan aktif di server, tautan konfirmasi akan dikirim ke kotak masuk email baru Anda sebelum perubahan aktif sepenuhnya.
+            </p>
+
+            <div id="emailBanner" class="hidden rounded-xl p-3 text-xs font-medium border"></div>
+
+            <div class="flex justify-end">
+              <button type="submit" id="btnSaveEmail" class="rjk-btn-navy text-xs sm:text-sm w-full sm:w-auto">
+                Perbarui Email Akun
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. Form Ubah Kata Sandi -->
+        <section id="secPassword" class="scroll-mt-24 rjk-card-light p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-extrabold text-slate-900">Ubah Kata Sandi (Password)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Gunakan minimal 6 karakter kombinasi huruf, angka, dan simbol agar akun tetap aman.</p>
+          </div>
+
+          <form id="formPassword" class="space-y-4" novalidate>
+            <div>
+              <label for="oldPasswordInput" class="block text-sm font-bold text-slate-800 mb-1.5">Kata Sandi Saat Ini <span class="text-red-600">*</span></label>
+              <div class="relative">
+                <input type="password" id="oldPasswordInput" required autocomplete="current-password" placeholder="Masukkan kata sandi lama Anda" class="rjk-input pr-12" />
+                <button type="button" data-toggle-pw="oldPasswordInput" aria-label="Tampilkan kata sandi lama" class="btn-pw-toggle absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="newPasswordInput" class="block text-sm font-bold text-slate-800 mb-1.5">Kata Sandi Baru <span class="text-red-600">*</span></label>
+                <div class="relative">
+                  <input type="password" id="newPasswordInput" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" class="rjk-input pr-12" />
+                  <button type="button" data-toggle-pw="newPasswordInput" aria-label="Tampilkan kata sandi baru" class="btn-pw-toggle absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                  </button>
+                </div>
+                <div id="akunPwStrengthWrap" class="hidden mt-2 space-y-1">
+                  <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                    <div id="akunPwStrengthBar" class="h-full transition-all duration-200" style="width: 0%"></div>
+                  </div>
+                  <p id="akunPwStrengthText" class="text-[11px] font-semibold"></p>
+                </div>
+              </div>
+              <div>
+                <label for="confirmPasswordInput" class="block text-sm font-bold text-slate-800 mb-1.5">Konfirmasi Kata Sandi Baru <span class="text-red-600">*</span></label>
+                <div class="relative">
+                  <input type="password" id="confirmPasswordInput" required minlength="6" autocomplete="new-password" placeholder="Ulangi kata sandi baru" class="rjk-input pr-12" />
+                  <button type="button" data-toggle-pw="confirmPasswordInput" aria-label="Tampilkan konfirmasi kata sandi" class="btn-pw-toggle absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                  </button>
+                </div>
+                <p id="hintConfirmPw" class="hidden mt-1 text-xs font-medium"></p>
+              </div>
+            </div>
+
+            <div id="passwordBanner" class="hidden rounded-xl p-3 text-xs font-medium border"></div>
+
+            <div class="flex justify-end">
+              <button type="submit" id="btnSavePassword" class="rjk-btn-emerald text-xs sm:text-sm w-full sm:w-auto">
+                Simpan Kata Sandi Baru
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="akunFooter" class="bg-brandNavy-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 safe-bottom flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+      <p class="font-semibold text-white">Ruang Jalan Kita — Pengaturan Akun Pengguna</p>
+      
+    </div>
+  </footer>
+
+  <div id="toastNotif" role="status" aria-live="polite" class="pointer-events-none fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-sm z-50 opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastInner" class="pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border bg-brandNavy-950 text-white border-slate-700"></div>
+  </div>
+
+  <script src="js/supabase-client.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const { client, isLive } = RJK.initSupabase();
+      let currentUser = null;
+
+      const akunMain = document.getElementById('akunMain');
+      const footerMode = document.getElementById('footerMode');
+      
+
+      document.getElementById('btnLogout').addEventListener('click', async function () {
+        await RJK.logoutUser(client, isLive);
+        window.location.href = 'index.html';
+      });
+
+      document.querySelectorAll('.btn-pw-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-toggle-pw');
+          const input = document.getElementById(targetId);
+          if (!input) return;
+          input.type = input.type === 'password' ? 'text' : 'password';
+        });
+      });
+
+      function applyRoleTheme(role) {
+        const dashUrl = RJK.getDashboardUrl(role);
+        document.getElementById('btnBackDashboard').href = dashUrl;
+        document.getElementById('sideBackDashboard').href = dashUrl;
+
+        const isAdmin = RJK.isAdminRole(role);
+        const sidePublic = document.getElementById('sidePublicLink');
+        if (sidePublic && isAdmin) {
+          sidePublic.classList.add('hidden');
+        }
+
+        if (role === 'admin_dishub') {
+          document.getElementById('akunBody').className = 'bg-teal-50/40 text-slate-900 min-h-screen flex flex-col';
+          document.getElementById('akunHeader').className = 'sticky top-0 z-40 bg-[#052e2b]/95 backdrop-blur border-b-2 border-emerald-400/50 text-white';
+          document.getElementById('akunLogoImg').style.borderColor = 'rgba(52, 211, 153, 0.9)';
+          document.getElementById('btnBackDashboard').className = 'inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors';
+          document.getElementById('profileHeroCard').className = 'rounded-2xl bg-gradient-to-br from-[#042f2e] via-[#0b3b49] to-[#0f5257] text-white p-5 sm:p-6 shadow-lg space-y-4';
+          document.getElementById('avatarInitials').className = 'w-14 h-14 rounded-2xl bg-emerald-400 text-slate-950 text-lg font-extrabold flex items-center justify-center shrink-0 shadow';
+          document.getElementById('akunRoleBadge').className = 'inline-block px-2.5 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[11px] font-extrabold';
+          document.getElementById('akunFooter').className = 'bg-[#052e2b] text-emerald-100 border-t border-teal-800';
+        }
+
+        if (isAdmin) {
+          document.getElementById('lblRegion').textContent = 'Wilayah Tugas Instansi';
+          document.getElementById('lblUnit').textContent = 'Unit / Bidang / Jabatan';
+          document.getElementById('lblAddress').textContent = 'Alamat Kantor / Pos Penjagaan';
+        }
+      }
+
+      function populateUserUI(user) {
+        const name = user.full_name || user.email || 'Pengguna';
+        const roleLabel = RJK.formatRoleLabel(user.role);
+        const initials = name
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(function (w) { return w[0].toUpperCase(); })
+          .join('') || 'U';
+
+        document.getElementById('avatarInitials').textContent = initials;
+        document.getElementById('akunRoleBadge').textContent = roleLabel;
+        document.getElementById('summaryName').textContent = name;
+        document.getElementById('summaryEmail').textContent = user.email || '-';
+        document.getElementById('summaryPhone').textContent = user.phone || 'Belum diisi';
+        document.getElementById('summaryRegion').textContent = user.agency_region || 'Belum diisi';
+        document.getElementById('summaryUnit').textContent = user.unit_kerja || 'Belum diisi';
+
+        document.getElementById('profName').value = user.full_name || '';
+        document.getElementById('profRoleReadonly').value = roleLabel;
+        document.getElementById('profPhone').value = user.phone || '';
+        document.getElementById('profRegion').value = user.agency_region || '';
+        document.getElementById('profUnit').value = user.unit_kerja || '';
+        document.getElementById('profAddress').value = user.address || '';
+        document.getElementById('profBio').value = user.bio || '';
+
+        document.getElementById('currentEmailReadonly').value = user.email || '';
+      }
+
+      // 1. Simpan Profil & Data Tambahan
+      document.getElementById('formProfile').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const banner = document.getElementById('profileBanner');
+        banner.classList.add('hidden');
+
+        const fullName = document.getElementById('profName').value.trim();
+        const phone = document.getElementById('profPhone').value.trim();
+        const region = document.getElementById('profRegion').value.trim();
+        const unit = document.getElementById('profUnit').value.trim();
+        const address = document.getElementById('profAddress').value.trim();
+        const bio = document.getElementById('profBio').value.trim();
+
+        if (!fullName) {
+          RJK.showInlineBanner(banner, 'error', 'Nama lengkap tidak boleh kosong.');
+          return;
+        }
+
+        const btn = document.getElementById('btnSaveProfile');
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan...';
+
+        if (isLive && client) {
+          const authUp = await client.auth.updateUser({
+            data: {
+              full_name: fullName,
+              phone: phone,
+              agency_region: region,
+              unit_kerja: unit,
+              address: address,
+              bio: bio,
+            },
+          });
+
+          if (authUp.error) {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Perubahan Profil';
+            RJK.showInlineBanner(banner, 'error', 'Gagal memperbarui metadata akun: ' + authUp.error.message);
+            return;
+          }
+
+          const profUp = await client
+            .from('profiles')
+            .update({ full_name: fullName, agency_region: region })
+            .eq('id', currentUser.id);
+
+          btn.disabled = false;
+          btn.textContent = 'Simpan Perubahan Profil';
+
+          if (profUp.error) {
+            RJK.showInlineBanner(banner, 'error', 'Gagal menyimpan profil ke database: ' + profUp.error.message);
+            return;
+          }
+
+          currentUser = await RJK.getActiveUser(client, true);
+        } else {
+          const db = RJK.muatDemoDb();
+          const updatedFields = {
+            full_name: fullName,
+            phone: phone,
+            agency_region: region,
+            unit_kerja: unit,
+            address: address,
+            bio: bio,
+          };
+          const idx = db.users.findIndex(function (u) { return u.id === currentUser.id; });
+          if (idx >= 0) {
+            db.users[idx] = Object.assign({}, db.users[idx], updatedFields);
+            RJK.simpanDemoDb(db);
+          }
+          currentUser = Object.assign({}, currentUser, updatedFields);
+          const store = RJK.getRememberMe() ? window.localStorage : window.sessionStorage;
+          store.setItem(RJK.DEMO_SESSION_KEY, JSON.stringify(currentUser));
+          btn.disabled = false;
+          btn.textContent = 'Simpan Perubahan Profil';
+        }
+
+        populateUserUI(currentUser);
+        RJK.showInlineBanner(banner, 'success', 'Data profil akun berhasil diperbarui.');
+        RJK.showToast('Profil akun tersimpan.', 'success');
+      });
+
+      // 2. Ubah Alamat Email
+      document.getElementById('formEmail').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const banner = document.getElementById('emailBanner');
+        banner.classList.add('hidden');
+
+        const newEmail = document.getElementById('newEmailInput').value.trim();
+        if (!newEmail || !newEmail.includes('@')) {
+          RJK.showInlineBanner(banner, 'error', 'Masukkan alamat email baru yang valid.');
+          return;
+        }
+        if (currentUser.email && newEmail.toLowerCase() === currentUser.email.toLowerCase()) {
+          RJK.showInlineBanner(banner, 'info', 'Email baru sama dengan email saat ini.');
+          return;
+        }
+
+        const btn = document.getElementById('btnSaveEmail');
+        btn.disabled = true;
+        btn.textContent = 'Memproses...';
+
+        if (isLive && client) {
+          const res = await client.auth.updateUser({ email: newEmail });
+          btn.disabled = false;
+          btn.textContent = 'Perbarui Email Akun';
+
+          if (res.error) {
+            RJK.showInlineBanner(banner, 'error', 'Gagal mengubah email: ' + res.error.message);
+            return;
+          }
+
+          const updatedEmail = res.data && res.data.user ? res.data.user.email : '';
+          if (updatedEmail && updatedEmail.toLowerCase() === newEmail.toLowerCase()) {
+            await client.from('profiles').update({ email: updatedEmail }).eq('id', currentUser.id);
+            RJK.setRememberMe(RJK.getRememberMe(), updatedEmail);
+            currentUser = await RJK.getActiveUser(client, true);
+            populateUserUI(currentUser);
+            document.getElementById('newEmailInput').value = '';
+            RJK.showInlineBanner(banner, 'success', 'Alamat email berhasil diperbarui menjadi ' + updatedEmail + '.');
+          } else {
+            RJK.showInlineBanner(
+              banner,
+              'info',
+              'Permintaan ubah email dikirim ke "' + newEmail + '". Klik tautan konfirmasi pada email Anda untuk menyelesaikan perubahan.'
+            );
+          }
+        } else {
+          const db = RJK.muatDemoDb();
+          const idx = db.users.findIndex(function (u) { return u.id === currentUser.id; });
+          if (idx >= 0) {
+            db.users[idx].email = newEmail;
+            RJK.simpanDemoDb(db);
+          }
+          currentUser.email = newEmail;
+          const store = RJK.getRememberMe() ? window.localStorage : window.sessionStorage;
+          store.setItem(RJK.DEMO_SESSION_KEY, JSON.stringify(currentUser));
+          RJK.setRememberMe(RJK.getRememberMe(), newEmail);
+          populateUserUI(currentUser);
+          document.getElementById('newEmailInput').value = '';
+          btn.disabled = false;
+          btn.textContent = 'Perbarui Email Akun';
+          RJK.showInlineBanner(banner, 'success', 'Email akun berhasil diperbarui (Mode Demo).');
+        }
+      });
+
+      // 3. Ubah Kata Sandi
+      document.getElementById('formPassword').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const banner = document.getElementById('passwordBanner');
+        banner.classList.add('hidden');
+
+        const oldPw = document.getElementById('oldPasswordInput').value;
+        const newPw = document.getElementById('newPasswordInput').value;
+        const confirmPw = document.getElementById('confirmPasswordInput').value;
+
+        if (!oldPw) {
+          RJK.showInlineBanner(banner, 'error', 'Masukkan kata sandi saat ini untuk keamanan verifikasi.');
+          return;
+        }
+        if (newPw.length < 6) {
+          RJK.showInlineBanner(banner, 'error', 'Kata sandi baru minimal harus 6 karakter.');
+          return;
+        }
+        if (newPw !== confirmPw) {
+          RJK.showInlineBanner(banner, 'error', 'Konfirmasi kata sandi baru tidak cocok.');
+          return;
+        }
+
+        const btn = document.getElementById('btnSavePassword');
+        btn.disabled = true;
+        btn.textContent = 'Memperbarui...';
+
+        if (isLive && client) {
+          // Verifikasi kata sandi lama terlebih dahulu
+          const verify = await client.auth.signInWithPassword({
+            email: currentUser.email,
+            password: oldPw,
+          });
+          if (verify.error) {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Kata Sandi Baru';
+            RJK.showInlineBanner(banner, 'error', 'Kata sandi saat ini tidak cocok.');
+            return;
+          }
+
+          const up = await client.auth.updateUser({ password: newPw });
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kata Sandi Baru';
+
+          if (up.error) {
+            RJK.showInlineBanner(banner, 'error', 'Gagal mengganti kata sandi: ' + up.error.message);
+            return;
+          }
+
+          document.getElementById('formPassword').reset();
+          RJK.showInlineBanner(banner, 'success', 'Kata sandi berhasil diperbarui. Gunakan kata sandi baru saat login berikutnya.');
+          RJK.showToast('Kata sandi diperbarui.', 'success');
+        } else {
+          document.getElementById('formPassword').reset();
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kata Sandi Baru';
+          RJK.showInlineBanner(banner, 'success', 'Kata sandi diperbarui (Mode Demo).');
+        }
+      });
+
+      // Validasi Real-Time & Smart Input di Pengaturan Akun
+      const profNameEl = document.getElementById('profName');
+      const hintProfName = document.getElementById('hintProfName');
+      const profPhoneEl = document.getElementById('profPhone');
+      const hintProfPhone = document.getElementById('hintProfPhone');
+      const newEmailEl = document.getElementById('newEmailInput');
+      const hintNewEmail = document.getElementById('hintNewEmail');
+      const newPwEl = document.getElementById('newPasswordInput');
+      const confirmPwEl = document.getElementById('confirmPasswordInput');
+      const hintConfirmPw = document.getElementById('hintConfirmPw');
+      const akunPwStrengthWrap = document.getElementById('akunPwStrengthWrap');
+      const akunPwStrengthBar = document.getElementById('akunPwStrengthBar');
+      const akunPwStrengthText = document.getElementById('akunPwStrengthText');
+
+      profNameEl.addEventListener('input', function () {
+        const v = profNameEl.value.trim();
+        RJK.setFieldValidationState(profNameEl, hintProfName, v.length >= 2 ? 'valid' : 'invalid', v.length >= 2 ? '' : 'Nama minimal 2 karakter.');
+      });
+
+      profPhoneEl.addEventListener('blur', function () {
+        if (!profPhoneEl.value.trim()) {
+          RJK.setFieldValidationState(profPhoneEl, hintProfPhone, '', '');
+          return;
+        }
+        const normalized = RJK.normalizeIndoPhone(profPhoneEl.value);
+        profPhoneEl.value = normalized;
+        const ok = /^0\d{8,14}$/.test(normalized);
+        RJK.setFieldValidationState(profPhoneEl, hintProfPhone, ok ? 'valid' : 'invalid', ok ? 'Format nomor HP/WA valid.' : 'Gunakan format nomor aktif Indonesia (cth: 081234567890).');
+      });
+
+      newEmailEl.addEventListener('input', function () {
+        const v = newEmailEl.value.trim();
+        if (!v) {
+          RJK.setFieldValidationState(newEmailEl, hintNewEmail, '', '');
+          return;
+        }
+        if (!RJK.isValidEmail(v)) {
+          RJK.setFieldValidationState(newEmailEl, hintNewEmail, 'invalid', 'Format email baru belum valid.');
+        } else if (currentUser && currentUser.email && v.toLowerCase() === currentUser.email.toLowerCase()) {
+          RJK.setFieldValidationState(newEmailEl, hintNewEmail, 'invalid', 'Email baru tidak boleh sama dengan email saat ini.');
+        } else {
+          RJK.setFieldValidationState(newEmailEl, hintNewEmail, 'valid', 'Email baru valid & siap disimpan.');
+        }
+      });
+
+      function checkAkunPassword() {
+        const pw = newPwEl.value;
+        if (!pw) {
+          akunPwStrengthWrap.classList.add('hidden');
+          RJK.setFieldValidationState(newPwEl, null, '');
+        } else {
+          const st = RJK.calcPasswordStrength(pw);
+          akunPwStrengthWrap.classList.remove('hidden');
+          akunPwStrengthBar.style.width = (st.score === 1 ? 33 : st.score === 2 ? 66 : 100) + '%';
+          akunPwStrengthBar.className = 'h-full transition-all duration-200 ' + st.colorClass;
+          akunPwStrengthText.textContent = 'Kekuatan password: ' + st.label;
+          akunPwStrengthText.className = 'text-[11px] font-semibold ' + st.textClass;
+          RJK.setFieldValidationState(newPwEl, null, pw.length >= 6 ? 'valid' : 'invalid');
+        }
+        const cf = confirmPwEl.value;
+        if (!cf) {
+          RJK.setFieldValidationState(confirmPwEl, hintConfirmPw, '', '');
+        } else if (cf !== pw) {
+          RJK.setFieldValidationState(confirmPwEl, hintConfirmPw, 'invalid', 'Konfirmasi password belum cocok.');
+        } else {
+          RJK.setFieldValidationState(confirmPwEl, hintConfirmPw, 'valid', 'Kata sandi baru cocok.');
+        }
+      }
+      newPwEl.addEventListener('input', checkAkunPassword);
+      confirmPwEl.addEventListener('input', checkAkunPassword);
+
+      (async function boot() {
+        currentUser = await RJK.getActiveUser(client, isLive);
+        if (!currentUser) {
+          window.location.href = 'login.html?next=akun.html';
+          return;
+        }
+        applyRoleTheme(currentUser.role);
+        populateUserUI(currentUser);
+        const akunSkel = document.getElementById('akunSkeleton');
+        if (akunSkel) akunSkel.classList.add('hidden');
+        akunMain.classList.remove('hidden');
+      })();
+    })();
+  </script>
+</body>
+</html>

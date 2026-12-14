@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Panduan — Ruang Jalan Kita (Edisi Fakultas Hukum)</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #081224;
+      --navy-900: #0f203d;
+      --navy-800: #16315c;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --emerald-600: #059669;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--slate-900);
+      background: #e2e8f0;
+      line-height: 1.65;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Toolbar Atas (Tersembunyi Saat Dicetak / Export PDF) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy-950);
+      color: #fff;
+      border-bottom: 2px solid rgba(251, 191, 36, 0.5);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .toolbar-left img {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 2px solid var(--amber-400);
+      background: #fff;
+      object-fit: cover;
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .toolbar-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-amber {
+      background: var(--amber-400);
+      color: #020617;
+    }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+    }
+
+    /* Wadah Buku A4 di Layar */
+    .book-wrap {
+      max-width: 210mm;
+      margin: 24px auto 48px;
+      padding: 0 12px;
+    }
+
+    .sheet {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      padding: 22mm 20mm;
+      margin-bottom: 22px;
+    }
+
+    /* Halaman Sampul */
+    .cover {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: #ffffff;
+      text-align: center;
+      min-height: 255mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 6px solid var(--amber-400);
+      border-bottom: 6px solid var(--amber-400);
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cover-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      object-fit: cover;
+      background: #fff;
+      border: 4px solid var(--amber-400);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      margin: 22px auto;
+    }
+
+    .cover h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .cover h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fde68a;
+      margin: 0 0 16px;
+    }
+
+    .cover-desc {
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .cover-toc {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    .cover-toc h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-400);
+    }
+
+    .cover-toc ol {
+      margin: 0;
+      padding-left: 18px;
+      color: #f1f5f9;
+    }
+
+    .cover-toc li {
+      margin-bottom: 4px;
+    }
+
+    .cover-footer {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 14px;
+      width: 100%;
+    }
+
+    /* Tipografi Konten */
+    .chapter-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-800);
+      background: var(--amber-100);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-950);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--slate-200);
+    }
+
+    h3.sub {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 18px 0 8px;
+    }
+
+    p,
+    li {
+      font-size: 12.5px;
+      color: var(--slate-700);
+    }
+
+    ul,
+    ol {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 13px 14px;
+      break-inside: avoid;
+    }
+
+    .card-navy {
+      background: var(--navy-950);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .card-navy h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--amber-400);
+    }
+
+    .card-navy p {
+      margin: 0;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .card h4 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-950);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .callout {
+      background: #fffbeb;
+      border-left: 4px solid var(--amber-400);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 12px;
+      color: #78350f;
+      break-inside: avoid;
+    }
+
+    /* Tabel */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 11.8px;
+      break-inside: avoid;
+    }
+
+    th {
+      background: var(--navy-950);
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+      color: var(--slate-700);
+    }
+
+    tr:nth-child(even) td {
+      background: var(--slate-50);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--slate-100);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--navy-900);
+    }
+
+    /* Diagram Alur Visual */
+    .flow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 11px 14px;
+      break-inside: avoid;
+    }
+
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--navy-950);
+      color: var(--amber-400);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .flow-body strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy-950);
+      margin-bottom: 2px;
+    }
+
+    .flow-body span {
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .pill-amber {
+      background: var(--amber-100);
+      color: #92400e;
+    }
+
+    .pill-emerald {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* Responsif Layar HP & Tablet */
+    @media (max-width: 720px) {
+      .sheet {
+        padding: 24px 18px;
+        border-radius: 10px;
+      }
+      .cover {
+        min-height: auto;
+        gap: 22px;
+      }
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .cover h1 {
+        font-size: 22px;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+    }
+
+    /* Aturan Cetak A4 & Ekspor PDF */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 15mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .book-wrap {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .cover {
+        min-height: 262mm;
+        padding: 18mm 16mm;
+        border-radius: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toolbar Cetak / Simpan PDF -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <img src="logo.jpg" alt="Logo Ruang Jalan Kita" />
+      <div>
+        <div class="toolbar-title">Buku Panduan — Ruang Jalan Kita (Siap Ekspor PDF A4)</div>
+        <div class="toolbar-sub">Klik tombol <strong>Simpan sebagai PDF</strong> → pilih Destination: <em>Save as PDF</em> → centang <em>Background graphics</em>.</div>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn btn-dark">← Kembali ke Website</a>
+      <button type="button" class="btn btn-amber" onclick="window.print()">Simpan sebagai PDF / Cetak A4</button>
+    </div>
+  </div>
+
+  <main class="book-wrap">
+    <!-- HALAMAN 1: SAMPUL -->
+    <section class="sheet cover">
+      <div>
+        <span class="cover-badge">Buku Panduan &amp; Dokumentasi Sistem • Edisi Fakultas Hukum</span>
+      </div>
+
+      <div>
+        <img src="logo.jpg" alt="Logo Resmi Ruang Jalan Kita" class="cover-logo" />
+        <h1>BUKU PANDUAN PENGGUNAAN<br />RUANG JALAN KITA</h1>
+        <h2>Platform Edukasi Hukum, Direktori Kontak Instansi &amp; Pelaporan Penyalahgunaan Trotoar</h2>
+        <p class="cover-desc">
+          Dokumentasi resmi mengenai tujuan hukum, pemetaan kewenangan Satpol PP dan Dinas Perhubungan, alur pelaporan masyarakat berbasis tiket, pengelolaan progres tindak lanjut, serta rekapitulasi laporan.
+        </p>
+      </div>
+
+      <div class="cover-toc">
+        <h3>Daftar Isi Buku Panduan</h3>
+        <ol>
+          <li><strong>Bab I</strong> — Latar Belakang &amp; Tujuan Pembuatan Website</li>
+          <li><strong>Bab II</strong> — Landasan Hukum &amp; Kewenangan Instansi</li>
+          <li><strong>Bab III</strong> — Aktor Pengguna &amp; Keamanan Sistem</li>
+          <li><strong>Bab IV</strong> — Alur Kerja Sistem (<em>End-to-End Flow</em>) &amp; 5 Tahap Progres</li>
+          <li><strong>Bab V</strong> — Panduan Penggunaan Langkah demi Langkah per Aktor</li>
+          <li><strong>Bab VI</strong> — Arsitektur File &amp; Poin Presentasi Fakultas Hukum</li>
+        </ol>
+      </div>
+
+      <div class="cover-footer">
+        <strong>Ruang Jalan Kita</strong> — Kajian Hukum Tata Ruang, Lalu Lintas &amp; Ketertiban Umum
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: BAB I & BAB II -->
+    <section class="sheet">
+      <span class="chapter-label">Bab I</span>
+      <h2 class="chapter-title">Latar Belakang &amp; Tujuan Pembuatan Website</h2>
+
+      <h3 class="sub">1.1 Permasalahan Hukum &amp; Ruang Publik di Lapangan</h3>
+      <p>
+        Trotoar adalah bagian dari ruang manfaat jalan yang secara hukum disediakan untuk keselamatan, kelancaran, dan aksesibilitas pejalan kaki—termasuk anak-anak, lansia, serta penyandang disabilitas pengguna ubin pemandu (<em>guiding block</em>) dan kursi roda. Dalam praktiknya, trotoar kerap disalahgunakan menjadi lokasi parkir kendaraan, lapak pedagang kaki lima (PKL), maupun penumpukan material bangunan dan penghalang fisik.
+      </p>
+      <p>
+        Masalah sosial-hukum yang sering muncul di masyarakat meliputi: (a) rendahnya pemahaman warga mengenai aturan hukum hak pejalan kaki, (b) kebingungan warga dalam membedakan kewenangan <strong>Satpol PP</strong> dan <strong>Dinas Perhubungan</strong>, (c) sulitnya mencari nomor kontak resmi instansi per daerah, serta (d) tidak adanya pelacakan progres pengaduan yang transparan.
+      </p>
+
+      <h3 class="sub">1.2 Empat Tujuan Utama Website <em>Ruang Jalan Kita</em></h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. Edukasi Hukum Terbuka</h4>
+          <p>Menyajikan ringkasan UU dan PP terkait trotoar dengan bahasa sederhana agar dapat dibaca masyarakat umum tanpa perlu login.</p>
+        </div>
+        <div class="card">
+          <h4>2. Direktori Kontak Resmi Daerah</h4>
+          <p>Menghimpun kontak pengaduan Satpol PP &amp; Dishub berdasarkan provinsi dan kabupaten/kota beserta sumber resminya dan tautan SP4N-LAPOR!.</p>
+        </div>
+        <div class="card">
+          <h4>3. Pelaporan Warga Bertiket Resmi</h4>
+          <p>Membantu warga menyusun laporan terstruktur (lokasi, peta/GPS, foto bukti, kronologi) yang tersimpan di database dengan nomor tiket <code>RJK-xxx</code>.</p>
+        </div>
+        <div class="card">
+          <h4>4. Transparansi &amp; Rekap Penindakan</h4>
+          <p>Memberikan dashboard terpisah bagi Admin Satpol PP dan Admin Dishub untuk memperbarui progres 1–5 secara nyata dan mencetak rekap laporan.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <span class="chapter-label">Bab II</span>
+        <h2 class="chapter-title">Landasan Hukum &amp; Pembagian Kewenangan</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>UU No. 22 Tahun 2009</h4>
+          <p><strong>Lalu Lintas &amp; Angkutan Jalan:</strong> Menegaskan hak pejalan kaki atas trotoar dan larangan mengganggu fungsi perlengkapan serta ruang pejalan kaki.</p>
+        </div>
+        <div class="card">
+          <h4>PP No. 34 Tahun 2006</h4>
+          <p><strong>Tentang Jalan:</strong> Mengatur bahwa trotoar dikhususkan untuk lalu lintas pejalan kaki, bukan tempat parkir, material, atau usaha permanen.</p>
+        </div>
+        <div class="card">
+          <h4>PP No. 79 Tahun 2013</h4>
+          <p><strong>Jaringan LLAJ:</strong> Mengatur standar fasilitas pejalan kaki termasuk aksesibilitas penyandang disabilitas (<em>guiding block</em> &amp; kelandaian).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-navy">
+          <h4>Satpol PP (Ketertiban Umum &amp; Perda)</h4>
+          <p>Berwenang menegakkan Perda ketentraman dan ketertiban umum, termasuk menertibkan lapak PKL, reklame liar, serta material/penghalang fisik di atas trotoar.</p>
+        </div>
+        <div class="card-navy">
+          <h4>Dinas Perhubungan (Lalu Lintas &amp; Parkir)</h4>
+          <p>Berwenang dalam penyelenggaraan lalu lintas, pengawasan dan penertiban parkir liar roda 2/4 di atas trotoar, serta pengelolaan fasilitas keselamatan jalan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: BAB III & BAB IV -->
+    <section class="sheet">
+      <span class="chapter-label">Bab III</span>
+      <h2 class="chapter-title">Aktor Pengguna &amp; Keamanan Sistem</h2>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Aktor / Peran</th>
+              <th style="width: 24%;">Akses Halaman</th>
+              <th style="width: 54%;">Hak Akses &amp; Ruang Lingkup Tugas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pengunjung Publik</strong><br /><span class="pill pill-amber">Tanpa Login</span></td>
+              <td><code>index.html</code></td>
+              <td>Membaca edukasi hukum, mencari kontak Satpol PP/Dishub di direktori daerah, dan mengecek status laporan berdasarkan kode tiket (<code>RJK-001</code>) tanpa melihat identitas pribadi pelapor.</td>
+            </tr>
+            <tr>
+              <td><strong>User Pelapor</strong><br /><span class="pill pill-amber">role: pelapor</span></td>
+              <td><code>register.html</code><br /><code>login.html</code><br /><code>index.html#lapor</code><br /><code>dashboard.html</code><br /><code>akun.html</code></td>
+              <td>Mendaftar akun warga, login dengan opsi <em>Ingat Saya</em>, mengirim laporan pelanggaran trotoar lengkap dengan foto bukti dan GPS/Maps, meneruskan teks ke WhatsApp, memantau progres 1–5 laporannya sendiri, dan mengubah data akun.</td>
+            </tr>
+            <tr>
+              <td><strong>Admin Satpol PP</strong><br /><span class="pill pill-emerald">role: admin_satpol_pp</span></td>
+              <td><code>login.html</code><br /><code>dashboard-satpolpp.html</code><br /><code>akun.html</code></td>
+              <td>Masuk melalui akun instansi yang telah disiapkan (tidak bisa didaftarkan publik), memeriksa laporan yang ditujukan ke <em>Satpol PP</em> atau <em>Keduanya</em>, memilih tahap progres 1–5 + catatan petugas, mengunduh/mencetak <strong>Rekap Laporan</strong>, menambah kontak direktori, dan mengatur akun.</td>
+            </tr>
+            <tr>
+              <td><strong>Admin Dishub</strong><br /><span class="pill pill-emerald">role: admin_dishub</span></td>
+              <td><code>login.html</code><br /><code>dashboard-dishub.html</code><br /><code>akun.html</code></td>
+              <td>Masuk melalui akun instansi yang telah disiapkan, memeriksa antrean laporan untuk <em>Dinas Perhubungan</em> atau <em>Keduanya</em>, memperbarui tahap progres 1–5 + catatan petugas, mengunduh/mencetak <strong>Rekap Laporan</strong>, menambah kontak direktori, dan mengatur akun.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Keamanan Autentikasi:</strong> Halaman <code>login.html</code> hanya menyediakan satu portal login tunggal (tanpa tombol pintas kredensial admin dan tanpa pemilih peran manual) untuk mencegah penyalahgunaan akses. Peran pengguna diverifikasi langsung dari tabel <code>profiles</code> di Supabase yang dijaga oleh <em>Row Level Security (RLS)</em> dan trigger pencegah perubahan <code>role</code> dari sisi klien.
+      </div>
+
+      <div style="margin-top: 18px;">
+        <span class="chapter-label">Bab IV</span>
+        <h2 class="chapter-title">Alur Kerja Lengkap (<em>End-to-End Flow</em>)</h2>
+      </div>
+
+      <div class="flow-list">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-body">
+            <strong>Akses Publik Tanpa Login (<code>index.html</code>)</strong>
+            <span>Pengunjung membaca dasar hukum trotoar, mencari kontak resmi Satpol PP/Dishub di Direktori Daerah, atau mengecek status pengaduan via kode tiket (<code>RJK-xxx</code>).</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-body">
+            <strong>Registrasi &amp; Login Pelapor (<code>register.html</code> → <code>login.html</code>)</strong>
+            <span>Saat hendak mengirim laporan baru, warga mendaftar sebagai Pelapor lalu login menggunakan email, password, dan opsi <em>Ingat saya</em>.</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-body">
+            <strong>Pengisian Form Laporan Cerdas (<code>index.html#lapor</code>)</strong>
+            <span>Pelapor memilih jenis pelanggaran (sistem otomatis menyarankan instansi tujuan), wilayah, patokan jalan (validasi min. 8 karakter), koordinat GPS/Google Maps, foto bukti (maks. 5 MB), dan kronologi. Saat disimpan, sistem menerbitkan kode tiket resmi dan tautan WhatsApp.</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-body">
+            <strong>Verifikasi &amp; Pembaruan Progres 1–5 oleh Admin Instansi</strong>
+            <span>Admin Satpol PP atau Dishub memeriksa detail laporan, lalu menekan opsi tahap progres sebenarnya: <strong>(1) Laporan diterima → (2) Laporan diperiksa → (3) Diteruskan ke instansi → (4) Menunggu tindak lanjut → (5) Selesai ditindaklanjuti</strong> beserta catatan petugas.</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div class="flow-body">
+            <strong>Pemantauan Pelapor &amp; Rekapitulasi Instansi</strong>
+            <span>Pelapor melihat perkembangan progres secara real-time di <code>dashboard.html</code>, sedangkan admin dapat menyaring periode dan mengekspor <strong>Rekap Laporan</strong> (CSV/Excel atau Cetak PDF).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: BAB V & BAB VI -->
+    <section class="sheet">
+      <span class="chapter-label">Bab V</span>
+      <h2 class="chapter-title">Panduan Penggunaan Langkah demi Langkah</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>A. Cara Pelapor Membuat &amp; Memantau Laporan</h4>
+          <ol>
+            <li>Klik <strong>Daftar</strong> (<code>register.html</code>) untuk membuat akun warga baru, lalu masuk lewat <strong>Login</strong> (<code>login.html</code>).</li>
+            <li>Buka bagian <strong>Lapor Trotoar</strong> di <code>index.html#lapor</code>.</li>
+            <li>Isi jenis pelanggaran, wilayah, lokasi/patokan, koordinat GPS/Maps, foto bukti (opsional), dan kronologi.</li>
+            <li>Klik <strong>Simpan &amp; Kirim Laporan</strong> untuk memperoleh nomor tiket (<code>RJK-xxx</code>), atau klik <strong>Buka WhatsApp</strong> bila perlu mengirim langsung ke chat instansi.</li>
+            <li>Klik <strong>← Dashboard Saya</strong> di navbar atau di atas form laporan untuk memantau progres tahap 1–5 pada <code>dashboard.html</code>.</li>
+            <li>Buka menu <strong>Pengaturan Akun</strong> (<code>akun.html</code>) jika ingin memperbarui profil, nomor HP, email, atau kata sandi.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h4>B. Cara Admin Satpol PP &amp; Dishub Bekerja</h4>
+          <ol>
+            <li>Masuk melalui <code>login.html</code> memakai akun resmi instansi; sistem otomatis membuka <code>dashboard-satpolpp.html</code> atau <code>dashboard-dishub.html</code>.</li>
+            <li>Pilih laporan masuk pada daftar antrean untuk meninjau lokasi, tautan Google Maps, foto bukti, dan kronologi pelapor.</li>
+            <li>Klik salah satu dari <strong>5 tombol tahap progres</strong> sesuai kondisi lapangan nyata, tambahkan catatan petugas, lalu klik <strong>Simpan &amp; Kabari Progres ke Pelapor</strong>.</li>
+            <li>Gulir ke bagian <strong>Rekap Laporan Masuk</strong> untuk memfilter periode (Hari Ini, 7 Hari, 30 Hari, Bulan Ini), lalu klik <strong>Unduh CSV</strong> atau <strong>Cetak / PDF</strong>.</li>
+            <li>Gunakan <strong>Pengaturan Akun</strong> di kanan atas header untuk mengganti profil, wilayah tugas, email, atau kata sandi admin.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <span class="chapter-label">Bab VI</span>
+        <h2 class="chapter-title">Struktur File &amp; Poin Presentasi Fakultas Hukum</h2>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">Nama File</th>
+              <th style="width: 70%;">Fungsi di Dalam Sistem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>index.html</code></td>
+              <td>Halaman publik: Hero, Direktori Satpol PP &amp; Dishub Indonesia, Tabel Kontak Daerah, Informasi Hukum, Form Pelaporan Warga (login gate, validasi real-time, smart input), dan Lacak Status Tiket.</td>
+            </tr>
+            <tr>
+              <td><code>login.html</code> &amp; <code>register.html</code></td>
+              <td>Portal login tunggal (<em>Remember Me</em> + deteksi peran otomatis) dan halaman pendaftaran khusus warga Pelapor.</td>
+            </tr>
+            <tr>
+              <td><code>dashboard.html</code></td>
+              <td>Dashboard Pelapor: 4 kartu statistik, filter/pencarian tiket, detail pengaduan, timeline progres 1–5, dan riwayat log pembaruan.</td>
+            </tr>
+            <tr>
+              <td><code>dashboard-satpolpp.html</code> &amp; <code>dashboard-dishub.html</code></td>
+              <td>Dashboard terpisah bagi Admin Satpol PP (Navy/Amber) dan Admin Dishub (Teal/Emerald) dengan inspeksi laporan, tombol tahap progres 1–5, rekap laporan CSV/PDF, dan manajemen direktori kontak.</td>
+            </tr>
+            <tr>
+              <td><code>akun.html</code></td>
+              <td>Halaman Pengaturan Akun bersama (ubah data diri/instansi, email login, dan kata sandi) untuk semua aktor.</td>
+            </tr>
+            <tr>
+              <td><code>css/style.css</code>, <code>js/supabase-client.js</code>, <code>js/admin-dashboard.js</code></td>
+              <td>Stylesheet responsif + animasi <em>Skeleton Screen</em> + aturan cetak PDF, koneksi Supabase Auth/DB, validasi real-time, smart input, dan logika rekap laporan.</td>
+            </tr>
+            <tr>
+              <td><code>supabase-schema.sql</code>, <code>supabase-seed-admins.sql</code>, <code>supabase-fix-permissions.sql</code>, <code>logo.jpg</code></td>
+              <td>Skema PostgreSQL + RLS + fungsi RPC pelacakan tiket publik, seeding akun admin instansi, pemberian hak akses tabel/sequence, dan logo resmi platform.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>4 Poin Kunci Saat Presentasi di Fakultas Hukum:</strong>
+        (1) <em>Legal Tech</em> yang menerjemahkan norma abstrak <strong>UU 22/2009</strong>, <strong>PP 34/2006</strong>, dan <strong>PP 79/2013</strong> ke layanan warga;
+        (2) Pemisahan kewenangan tegas antara <strong>Satpol PP</strong> dan <strong>Dishub</strong>;
+        (3) Akuntabilitas proses hukum melalui nomor tiket, bukti foto/peta, progres berjenjang 1–5 yang jujur, serta <strong>Rekap Laporan</strong> resmi;
+        (4) Perlindungan privasi pelapor karena pelacakan publik hanya membuka status tiket tanpa membocorkan identitas pelapor.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
