@@ -298,9 +298,24 @@
         }
       });
 
-      // Tampilkan info jika masih ada sesi aktif (memudahkan buka dashboard atau ganti akun)
+      // Tampilkan info jika masih ada sesi aktif atau baru kembali dari konfirmasi email
       (async function showCurrentSessionIfAny() {
+        const params = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+        const urlErr = hashParams.get('error_description') || params.get('error_description');
+        if (urlErr) {
+          RJK.showInlineBanner(loginBanner, 'error', 'Verifikasi email gagal: ' + urlErr);
+        }
+
         const user = await RJK.getActiveUser(client, isLive);
+        if (params.get('confirmed') === '1' && user) {
+          RJK.showInlineBanner(loginBanner, 'success', 'Email berhasil dikonfirmasi! Mengalihkan ke halaman laporan...');
+          setTimeout(function () {
+            window.location.href = getNextTarget(user.role);
+          }, 900);
+          return;
+        }
+
         const box = document.getElementById('currentSessionNote');
         if (!user || !box) return;
         document.getElementById('currentSessionText').innerHTML =

@@ -483,7 +483,13 @@
         btn.textContent = 'Memproses...';
 
         if (isLive && client) {
-          const res = await client.auth.updateUser({ email: newEmail });
+          const emailRedirect = window.location.protocol.startsWith('http')
+            ? window.location.origin + '/akun.html'
+            : undefined;
+          const res = await client.auth.updateUser(
+            { email: newEmail },
+            emailRedirect ? { emailRedirectTo: emailRedirect } : undefined
+          );
           btn.disabled = false;
           btn.textContent = 'Perbarui Email Akun';
 

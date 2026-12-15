@@ -260,10 +260,16 @@
         btn.textContent = 'Mendaftarkan Akun...';
 
         if (isLive && client) {
+          const emailRedirect = window.location.protocol.startsWith('http')
+            ? window.location.origin + '/login.html?confirmed=1'
+            : undefined;
           const res = await client.auth.signUp({
             email: email,
             password: password,
-            options: { data: { full_name: fullName } },
+            options: {
+              data: { full_name: fullName },
+              emailRedirectTo: emailRedirect,
+            },
           });
           btn.disabled = false;
           btn.textContent = 'Daftar Akun Pelapor';
