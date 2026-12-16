@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
   <title>Ruang Jalan Kita — Edukasi, Direktori &amp; Pelaporan Trotoar</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,7 +33,11 @@
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
       <!-- Kiri: Brand -->
       <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 min-w-0 rounded-xl">
-        <img src="logo.jpg" alt="Logo Ruang Jalan Kita" class="rjk-brand-logo" />
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
+          </svg>
+        </div>
         <div class="min-w-0">
           <span class="block text-sm xs:text-base sm:text-lg font-bold tracking-tight truncate">Ruang Jalan Kita</span>
           <span class="hidden lg:block text-xs text-slate-300 truncate">Hak Pejalan Kaki, Direktori &amp; Pelaporan Publik</span>
@@ -44,12 +45,13 @@
       </a>
 
       <!-- Tengah: Navigasi Halaman -->
-      <nav class="hidden md:flex items-center gap-3 lg:gap-5 text-xs lg:text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
         <a id="navCenterDashboard" href="dashboard.html" class="hidden whitespace-nowrap py-1.5 px-2.5 lg:px-3 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold hover:bg-amber-400/25 transition-colors">← Dashboard</a>
-        <a href="#direktori" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Direktori Kontak</a>
+        <a href="#direktori" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Direktori</a>
         <a href="#hukum" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Info Hukum</a>
         <a href="#lapor" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Lapor Trotoar</a>
-        <a href="#status-laporan" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Status Laporan</a>
+        <a href="#status-laporan" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Status</a>
+        <a href="tentang-kami.html" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Tentang Kami</a>
       </nav>
 
       <!-- Kanan: Skeleton Auth / Tombol Login / Info Akun & Dashboard -->
@@ -85,7 +87,7 @@
         </div>
 
         <!-- Hamburger Mobile -->
-        <button type="button" id="btnMobileMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" class="md:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer">
+        <button type="button" id="btnMobileMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav" class="lg:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer">
           <svg id="iconHamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
           <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
@@ -93,11 +95,12 @@
     </div>
 
     <!-- Drawer Mobile -->
-    <nav id="mobileNav" aria-label="Navigasi Mobile" class="hidden md:hidden border-t border-slate-800 bg-brandNavy-900 px-3.5 sm:px-6 py-3 space-y-1 text-sm font-medium">
+    <nav id="mobileNav" aria-label="Navigasi Mobile" class="hidden lg:hidden border-t border-slate-800 bg-brandNavy-900 px-3.5 sm:px-6 py-3 space-y-1 text-sm font-medium">
       <a href="#direktori" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Direktori Satpol PP &amp; Dishub</a>
       <a href="#hukum" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Halaman Informasi Hukum</a>
       <a href="#lapor" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Trotoar</a>
       <a href="#status-laporan" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Cek Status Pengaduan</a>
+      <a href="tentang-kami.html" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-amber-300 font-semibold">Tentang Kami (Kelompok &amp; AI)</a>
       <div id="mobileGuestLinks" class="pt-2 mt-2 border-t border-slate-800 grid grid-cols-2 gap-2">
         <a href="login.html" class="flex items-center justify-center min-h-[42px] rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">Login</a>
         <a href="register.html" class="flex items-center justify-center min-h-[42px] rounded-lg bg-slate-800 text-white font-semibold text-xs">Daftar Pelapor</a>
@@ -140,10 +143,7 @@
         <!-- Ringkasan Poin Kunci -->
         <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <img src="logo.jpg" alt="Emblem Ruang Jalan Kita" class="w-9 h-9 rounded-full object-cover border border-amber-400 bg-white shrink-0" />
-              <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brandNavy-800">Alur Layanan Ruang Jalan Kita</h2>
-            </div>
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brandNavy-800">Alur Layanan Ruang Jalan Kita</h2>
             <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">Publik &amp; Terlacak</span>
           </div>
           <ul class="space-y-3 text-sm text-slate-700">
@@ -169,6 +169,47 @@
               </div>
             </li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PERMASALAHAN HUKUM & PIHAK YANG MENGALAMINYA                      -->
+    <!-- ================================================================= -->
+    <section id="masalah-hukum" class="scroll-mt-20 bg-white border-b border-slate-200 py-10 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Identifikasi Permasalahan Nyata</span>
+          <h2 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Permasalahan Hukum Alih Fungsi Trotoar &amp; Pihak yang Terdampak
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Di sekitar kawasan kampus, perkantoran, dan jalan raya perkotaan, trotoar sering dialihfungsikan menjadi tempat parkir liar kendaraan bermotor, lapak pedagang kaki lima (PKL), maupun penumpukan material dan penghalang fisik. Akibatnya, hak pejalan kaki atas ruang berjalan yang aman terampas dan warga terpaksa turun ke badan jalan yang rawan kecelakaan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Korban Langsung #1</span>
+            <h3 class="text-base font-extrabold text-slate-900">Mahasiswa &amp; Pelajar</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Mahasiswa yang berjalan kaki menuju area kampus, halte bus, atau tempat kos kerap terhambat oleh deretan sepeda motor dan lapak di trotoar sekitar gerbang maupun ruko dekat kampus.
+            </p>
+          </article>
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Korban Langsung #2</span>
+            <h3 class="text-base font-extrabold text-slate-900">Penyandang Disabilitas &amp; Lansia</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Ubin pemandu (<em>guiding block</em>) bagi tunanetra dan jalur landai pengguna kursi roda sering tertutupi kendaraan parkir atau barang dagangan sehingga memutus aksesibilitas secara total.
+            </p>
+          </article>
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Korban Langsung #3</span>
+            <h3 class="text-base font-extrabold text-slate-900">Masyarakat &amp; Pejalan Kaki Umum</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Pekerja dan warga setempat terpaksa berjalan di bahu jalan raya yang dilalui kendaraan berkecepatan tinggi, sekaligus bingung ke mana harus melapor dan sulit memantau tindak lanjutnya.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -310,7 +351,7 @@
             <span class="inline-block px-2.5 py-1 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold">UU No. 22 Tahun 2009</span>
             <h3 class="text-base sm:text-lg font-bold text-slate-900">Lalu Lintas dan Angkutan Jalan</h3>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Menegaskan bahwa pejalan kaki berhak atas ketersediaan fasilitas pendukung berupa trotoar dan tempat penyeberangan. Setiap orang dilarang menggunakan atau mengganggu fungsi perlengkapan jalan serta ruang pejalan kaki.
+              <strong>Pasal 45 ayat (1) &amp; Pasal 131 ayat (1)–(2)</strong> menegaskan trotoar sebagai fasilitas pendukung jalan yang menjadi hak pejalan kaki. Pelanggaran yang mengganggu fungsi fasilitas pejalan kaki diancam pidana kurungan paling lama 1 bulan atau denda paling banyak Rp250.000 berdasarkan <strong>Pasal 275 ayat (1)</strong> (atau pidana lebih berat pada Pasal 274/275 ayat (2) jika merusak).
             </p>
           </article>
 
@@ -318,7 +359,7 @@
             <span class="inline-block px-2.5 py-1 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold">PP No. 34 Tahun 2006</span>
             <h3 class="text-base sm:text-lg font-bold text-slate-900">Tentang Jalan</h3>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Mengatur bahwa trotoar merupakan bagian dari ruang manfaat jalan yang khusus diperuntukkan bagi lalu lintas pejalan kaki, bukan untuk parkir kendaraan, penumpukan material bangunan, atau lapak usaha permanen.
+              <strong>Pasal 34 ayat (3) &amp; ayat (4)</strong> menetapkan bahwa trotoar merupakan bagian dari ruang manfaat jalan yang <em>hanya diperuntukkan bagi lalu lintas pejalan kaki</em>, bukan untuk lahan parkir kendaraan, penumpukan material bangunan, atau lapak usaha permanen.
             </p>
           </article>
 
@@ -326,7 +367,7 @@
             <span class="inline-block px-2.5 py-1 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold">PP No. 79 Tahun 2013</span>
             <h3 class="text-base sm:text-lg font-bold text-slate-900">Jaringan Lalu Lintas &amp; Angkutan Jalan</h3>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Mengatur standar fasilitas pejalan kaki termasuk aksesibilitas bagi penyandang disabilitas (seperti ubin pemandu/<em>guiding block</em> dan kelandaian trotoar) agar aman digunakan semua kalangan.
+              <strong>Pasal 26 huruf g &amp; Pasal 54</strong> mengatur kewajiban penyediaan fasilitas pendukung bagi pejalan kaki dan penyandang disabilitas beserta rambu, marka khusus, dan alat penerangan jalan agar aksesibilitas trotoar aman bagi semua kalangan.
             </p>
           </article>
         </div>
@@ -349,6 +390,74 @@
             <p class="text-sm text-slate-300 leading-relaxed">
               Menangani penyelenggaraan lalu lintas, pengawasan dan penertiban parkir liar di bahu jalan maupun di atas trotoar, serta pengelolaan rambu dan fasilitas keselamatan jalan.
             </p>
+          </div>
+        </div>
+
+        <!-- Fitur Solusi Tambahan: Checklist Siap Melapor & Tanya-Jawab Hukum (FAQ) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+          <!-- Checklist Interaktif -->
+          <div class="lg:col-span-6 rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Daftar Periksa (Checklist) Sebelum Melapor</h3>
+                <p class="text-xs text-slate-600">Pastikan laporan Anda lengkap, objektif, dan menjaga etika privasi.</p>
+              </div>
+              <span id="checklistProgressBadge" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">0 / 5 Siap</span>
+            </div>
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-800">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" class="rjk-prep-check mt-0.5 w-4 h-4 rounded border-slate-300 text-brandNavy-900 shrink-0" />
+                <span>Objek pelanggaran nyata berada di atas trotoar atau menutupi ubin pemandu (<em>guiding block</em>).</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" class="rjk-prep-check mt-0.5 w-4 h-4 rounded border-slate-300 text-brandNavy-900 shrink-0" />
+                <span>Sudah mencatat nama jalan dan patokan bangunan terdekat (minimal 8 karakter).</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" class="rjk-prep-check mt-0.5 w-4 h-4 rounded border-slate-300 text-brandNavy-900 shrink-0" />
+                <span>Menyiapkan titik GPS atau tautan Google Maps lokasi kejadian agar mudah diverifikasi.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" class="rjk-prep-check mt-0.5 w-4 h-4 rounded border-slate-300 text-brandNavy-900 shrink-0" />
+                <span>Foto bukti berfokus pada objek penghalang trotoar tanpa menyebarluaskan wajah/data pribadi pihak lain secara melanggar privasi.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="checkbox" class="rjk-prep-check mt-0.5 w-4 h-4 rounded border-slate-300 text-brandNavy-900 shrink-0" />
+                <span>Sudah menentukan instansi tujuan: <strong>Dishub</strong> (parkir liar), <strong>Satpol PP</strong> (PKL/material), atau <strong>Keduanya</strong>.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tanya-Jawab Hukum (FAQ Interaktif) -->
+          <div class="lg:col-span-6 rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-3">
+            <div class="border-b border-slate-200 pb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Tanya-Jawab Hukum &amp; Prosedur (FAQ)</h3>
+              <p class="text-xs text-slate-600">Klik pertanyaan di bawah untuk melihat penjelasan singkatnya.</p>
+            </div>
+            <details class="rounded-xl bg-white border border-slate-200 p-3.5 group" open>
+              <summary class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">Apakah boleh memarkir motor di trotoar jika tidak ada tanda larangan parkir?</summary>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Tidak boleh. Berdasarkan Pasal 34 ayat (4) PP No. 34 Tahun 2006 dan Pasal 131 ayat (1) UU No. 22 Tahun 2009, trotoar secara hukum khusus diperuntukkan bagi pejalan kaki sehingga tetap terlarang untuk parkir meskipun tidak dipasang rambu larangan khusus.
+              </p>
+            </details>
+            <details class="rounded-xl bg-white border border-slate-200 p-3.5">
+              <summary class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">Kapan laporan diarahkan ke Satpol PP dan kapan ke Dinas Perhubungan?</summary>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Parkir liar kendaraan bermotor di trotoar diarahkan ke <strong>Dinas Perhubungan</strong>, sedangkan lapak dagang/PKL, reklame liar, atau penumpukan material bangunan diarahkan ke <strong>Satpol PP</strong>. Jika terjadi bersamaan, pilih opsi <strong>Keduanya</strong>.
+              </p>
+            </details>
+            <details class="rounded-xl bg-white border border-slate-200 p-3.5">
+              <summary class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">Bagaimana etika privasi saat melampirkan foto bukti?</summary>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Ambil gambar pada kondisi trotoar dan hambatan fisiknya secara objektif. Hindari memfoto wajah warga atau data pribadi sensitif untuk disebar di media sosial; bukti di sistem ini hanya dipakai untuk verifikasi oleh admin instansi terkait.
+              </p>
+            </details>
+            <details class="rounded-xl bg-white border border-slate-200 p-3.5">
+              <summary class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">Apakah identitas pelapor ditampilkan saat nomor tiket dicek di publik?</summary>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Tidak. Fitur pelacakan status publik di halaman ini hanya menampilkan nomor tiket (misal <code>RJK-001</code>), jenis pelanggaran, wilayah umum, dan tahap progres tindak lanjut agar privasi pelapor tetap terlindungi.
+              </p>
+            </details>
           </div>
         </div>
       </div>
@@ -686,12 +795,15 @@
   </main>
 
   <footer class="bg-brandNavy-950 text-slate-300 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 safe-bottom flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 safe-bottom flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm">
       <div>
         <p class="font-bold text-white">Ruang Jalan Kita — Edukasi Hukum, Direktori Kontak &amp; Pelaporan Trotoar</p>
         <p class="text-slate-400 mt-0.5">Terhubung dengan peran Pelapor, Admin Satpol PP, dan Admin Dinas Perhubungan.</p>
       </div>
-
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+        <a href="tentang-kami.html" class="text-amber-300 hover:underline">Tentang Kami (Kelompok &amp; AI)</a>
+        <a href="buku-panduan.html" class="text-slate-200 hover:text-amber-300 hover:underline">Buku Panduan</a>
+      </div>
     </div>
   </footer>
 
@@ -1650,6 +1762,20 @@
           simpanDrafSementara();
           RJK.showToast('Wilayah diisi dari Direktori: ' + selectedContact.kabupaten_kota, 'success');
         });
+      }
+
+      const prepChecks = document.querySelectorAll('.rjk-prep-check');
+      const checklistBadge = document.getElementById('checklistProgressBadge');
+      if (prepChecks.length > 0 && checklistBadge) {
+        function updatePrepChecklist() {
+          let checked = 0;
+          prepChecks.forEach(function (cb) { if (cb.checked) checked += 1; });
+          checklistBadge.textContent = checked + ' / ' + prepChecks.length + ' Siap';
+          checklistBadge.className = checked === prepChecks.length
+            ? 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold'
+            : 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold';
+        }
+        prepChecks.forEach(function (cb) { cb.addEventListener('change', updatePrepChecklist); });
       }
 
       if (trackSearchInput) {

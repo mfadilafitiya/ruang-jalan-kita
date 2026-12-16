@@ -124,24 +124,6 @@ input[type='datetime-local'] {
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
 }
 
-.rjk-brand-logo {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  object-fit: cover;
-  background-color: #ffffff;
-  border: 2px solid rgba(251, 191, 36, 0.85);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  flex-shrink: 0;
-}
-
-@media (max-width: 400px) {
-  .rjk-brand-logo {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-}
-
 .rjk-input-dark {
   width: 100%;
   min-height: 44px;
@@ -172,6 +154,7 @@ input[type='datetime-local'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.65rem 1.25rem;
@@ -191,6 +174,7 @@ input[type='datetime-local'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.65rem 1.25rem;
@@ -210,6 +194,7 @@ input[type='datetime-local'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.65rem 1.25rem;

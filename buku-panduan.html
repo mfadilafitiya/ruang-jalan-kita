@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buku Panduan — Ruang Jalan Kita (Edisi Fakultas Hukum)</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -63,15 +60,6 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
-    }
-
-    .toolbar-left img {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 2px solid var(--amber-400);
-      background: #fff;
-      object-fit: cover;
     }
 
     .toolbar-title {
@@ -444,25 +432,58 @@
       color: #065f46;
     }
 
-    /* Responsif Layar HP & Tablet */
-    @media (max-width: 720px) {
+    /* Responsif Tablet & Layar Menengah */
+    @media (max-width: 900px) {
+      .book-wrap {
+        padding: 0 12px;
+        margin: 18px auto 32px;
+      }
       .sheet {
-        padding: 24px 18px;
+        padding: 28px 24px;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsif Layar HP */
+    @media (max-width: 720px) {
+      .toolbar {
+        padding: 12px 14px;
+      }
+      .sheet {
+        padding: 22px 16px;
         border-radius: 10px;
       }
       .cover {
         min-height: auto;
-        gap: 22px;
+        gap: 20px;
       }
       .grid-2,
       .grid-3 {
         grid-template-columns: 1fr;
       }
       .cover h1 {
-        font-size: 22px;
+        font-size: 21px;
       }
       .table-scroll {
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .table-scroll table {
+        min-width: 560px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .toolbar-actions {
+        width: 100%;
+      }
+      .toolbar-actions .btn {
+        flex: 1 1 auto;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 12px;
       }
     }
 
@@ -508,7 +529,11 @@
   <!-- Toolbar Cetak / Simpan PDF -->
   <div class="toolbar no-print">
     <div class="toolbar-left">
-      <img src="logo.jpg" alt="Logo Ruang Jalan Kita" />
+      <div style="width:36px;height:36px;border-radius:10px;background:#fbbf24;color:#020617;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
+        </svg>
+      </div>
       <div>
         <div class="toolbar-title">Buku Panduan — Ruang Jalan Kita (Siap Ekspor PDF A4)</div>
         <div class="toolbar-sub">Klik tombol <strong>Simpan sebagai PDF</strong> → pilih Destination: <em>Save as PDF</em> → centang <em>Background graphics</em>.</div>
@@ -528,7 +553,11 @@
       </div>
 
       <div>
-        <img src="logo.jpg" alt="Logo Resmi Ruang Jalan Kita" class="cover-logo" />
+        <div style="width:92px;height:92px;border-radius:22px;background:#fbbf24;color:#020617;display:flex;align-items:center;justify-content:center;margin:20px auto;box-shadow:0 12px 28px rgba(0,0,0,0.35);">
+          <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
+          </svg>
+        </div>
         <h1>BUKU PANDUAN PENGGUNAAN<br />RUANG JALAN KITA</h1>
         <h2>Platform Edukasi Hukum, Direktori Kontak Instansi &amp; Pelaporan Penyalahgunaan Trotoar</h2>
         <p class="cover-desc">
@@ -540,16 +569,17 @@
         <h3>Daftar Isi Buku Panduan</h3>
         <ol>
           <li><strong>Bab I</strong> — Latar Belakang &amp; Tujuan Pembuatan Website</li>
-          <li><strong>Bab II</strong> — Landasan Hukum &amp; Kewenangan Instansi</li>
-          <li><strong>Bab III</strong> — Aktor Pengguna &amp; Keamanan Sistem</li>
-          <li><strong>Bab IV</strong> — Alur Kerja Sistem (<em>End-to-End Flow</em>) &amp; 5 Tahap Progres</li>
-          <li><strong>Bab V</strong> — Panduan Penggunaan Langkah demi Langkah per Aktor</li>
-          <li><strong>Bab VI</strong> — Arsitektur File &amp; Poin Presentasi Fakultas Hukum</li>
+          <li><strong>Bab II</strong> — Landasan Hukum &amp; Pembagian Kewenangan Instansi</li>
+          <li><strong>Bab III</strong> — Pembagian Pengguna &amp; Perlindungan Akses</li>
+          <li><strong>Bab IV</strong> — Alur Penggunaan Website (<em>Dari Pengunjung Hingga Selesai</em>)</li>
+          <li><strong>Bab V</strong> — Tata Cara Penggunaan Langkah demi Langkah</li>
+          <li><strong>Bab VI</strong> — Ringkasan Menu Website, Etika Digital &amp; Poin Presentasi</li>
         </ol>
       </div>
 
       <div class="cover-footer">
-        <strong>Ruang Jalan Kita</strong> — Kajian Hukum Tata Ruang, Lalu Lintas &amp; Ketertiban Umum
+        <strong>Ruang Jalan Kita</strong> — Kajian Hukum Tata Ruang, Lalu Lintas &amp; Ketertiban Umum<br />
+        Viona Valensia (250516010) • Nelly Melati Putri (250516026)
       </div>
     </section>
 
@@ -558,19 +588,19 @@
       <span class="chapter-label">Bab I</span>
       <h2 class="chapter-title">Latar Belakang &amp; Tujuan Pembuatan Website</h2>
 
-      <h3 class="sub">1.1 Permasalahan Hukum &amp; Ruang Publik di Lapangan</h3>
+      <h3 class="sub">1.1 Permasalahan Hukum &amp; Ruang Publik di Sekitar Kita</h3>
       <p>
-        Trotoar adalah bagian dari ruang manfaat jalan yang secara hukum disediakan untuk keselamatan, kelancaran, dan aksesibilitas pejalan kaki—termasuk anak-anak, lansia, serta penyandang disabilitas pengguna ubin pemandu (<em>guiding block</em>) dan kursi roda. Dalam praktiknya, trotoar kerap disalahgunakan menjadi lokasi parkir kendaraan, lapak pedagang kaki lima (PKL), maupun penumpukan material bangunan dan penghalang fisik.
+        Trotoar adalah bagian dari ruang manfaat jalan yang secara hukum disediakan untuk keselamatan, kelancaran, dan aksesibilitas pejalan kaki—termasuk mahasiswa, anak-anak, lansia, serta penyandang disabilitas pengguna ubin pemandu (<em>guiding block</em>) dan kursi roda. Dalam praktiknya, trotoar di sekitar kampus maupun jalan perkotaan kerap disalahgunakan menjadi lokasi parkir kendaraan, lapak pedagang kaki lima (PKL), maupun penumpukan material bangunan dan penghalang fisik.
       </p>
       <p>
-        Masalah sosial-hukum yang sering muncul di masyarakat meliputi: (a) rendahnya pemahaman warga mengenai aturan hukum hak pejalan kaki, (b) kebingungan warga dalam membedakan kewenangan <strong>Satpol PP</strong> dan <strong>Dinas Perhubungan</strong>, (c) sulitnya mencari nomor kontak resmi instansi per daerah, serta (d) tidak adanya pelacakan progres pengaduan yang transparan.
+        Masalah yang sering dialami masyarakat meliputi: (a) rendahnya pemahaman warga mengenai aturan hukum hak pejalan kaki, (b) kebingungan warga dalam membedakan kewenangan <strong>Satpol PP</strong> dan <strong>Dinas Perhubungan</strong>, (c) sulitnya mencari nomor kontak resmi instansi per daerah, serta (d) tidak adanya sarana untuk memantau perkembangan pengaduan secara terbuka.
       </p>
 
       <h3 class="sub">1.2 Empat Tujuan Utama Website <em>Ruang Jalan Kita</em></h3>
       <div class="grid-2">
         <div class="card">
           <h4>1. Edukasi Hukum Terbuka</h4>
-          <p>Menyajikan ringkasan UU dan PP terkait trotoar dengan bahasa sederhana agar dapat dibaca masyarakat umum tanpa perlu login.</p>
+          <p>Menyajikan ringkasan undang-undang, peraturan pemerintah, daftar periksa (<em>checklist</em>), dan tanya-jawab hukum agar mudah dipahami masyarakat tanpa perlu login.</p>
         </div>
         <div class="card">
           <h4>2. Direktori Kontak Resmi Daerah</h4>
@@ -578,11 +608,11 @@
         </div>
         <div class="card">
           <h4>3. Pelaporan Warga Bertiket Resmi</h4>
-          <p>Membantu warga menyusun laporan terstruktur (lokasi, peta/GPS, foto bukti, kronologi) yang tersimpan di database dengan nomor tiket <code>RJK-xxx</code>.</p>
+          <p>Membantu warga menyusun laporan terstruktur (lokasi, titik peta, foto bukti, kronologi) dan memperoleh nomor tiket pelacakan <code>RJK-xxx</code>.</p>
         </div>
         <div class="card">
           <h4>4. Transparansi &amp; Rekap Penindakan</h4>
-          <p>Memberikan dashboard terpisah bagi Admin Satpol PP dan Admin Dishub untuk memperbarui progres 1–5 secara nyata dan mencetak rekap laporan.</p>
+          <p>Menyediakan halaman kerja khusus bagi petugas Satpol PP dan Dishub untuk memperbarui tahapan penanganan 1–5 secara nyata dan mencetak rekap laporan.</p>
         </div>
       </div>
 
@@ -594,15 +624,15 @@
       <div class="grid-3">
         <div class="card">
           <h4>UU No. 22 Tahun 2009</h4>
-          <p><strong>Lalu Lintas &amp; Angkutan Jalan:</strong> Menegaskan hak pejalan kaki atas trotoar dan larangan mengganggu fungsi perlengkapan serta ruang pejalan kaki.</p>
+          <p><strong>Lalu Lintas &amp; Angkutan Jalan:</strong> Pasal 45 ayat (1) &amp; Pasal 131 menegaskan hak pejalan kaki atas trotoar; Pasal 275 ayat (1) mengatur sanksi pidana bagi pengganggu fungsi fasilitas pejalan kaki.</p>
         </div>
         <div class="card">
           <h4>PP No. 34 Tahun 2006</h4>
-          <p><strong>Tentang Jalan:</strong> Mengatur bahwa trotoar dikhususkan untuk lalu lintas pejalan kaki, bukan tempat parkir, material, atau usaha permanen.</p>
+          <p><strong>Tentang Jalan:</strong> Pasal 34 ayat (3) &amp; (4) menegaskan trotoar hanya diperuntukkan bagi lalu lintas pejalan kaki, bukan tempat parkir, material, atau usaha permanen.</p>
         </div>
         <div class="card">
           <h4>PP No. 79 Tahun 2013</h4>
-          <p><strong>Jaringan LLAJ:</strong> Mengatur standar fasilitas pejalan kaki termasuk aksesibilitas penyandang disabilitas (<em>guiding block</em> &amp; kelandaian).</p>
+          <p><strong>Jaringan LLAJ:</strong> Pasal 26 huruf g &amp; Pasal 54 mengatur penyediaan fasilitas pejalan kaki termasuk aksesibilitas penyandang disabilitas beserta rambu dan penerangan.</p>
         </div>
       </div>
 
@@ -621,85 +651,85 @@
     <!-- HALAMAN 3: BAB III & BAB IV -->
     <section class="sheet">
       <span class="chapter-label">Bab III</span>
-      <h2 class="chapter-title">Aktor Pengguna &amp; Keamanan Sistem</h2>
+      <h2 class="chapter-title">Pembagian Pengguna &amp; Perlindungan Akses</h2>
 
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th style="width: 22%;">Aktor / Peran</th>
-              <th style="width: 24%;">Akses Halaman</th>
-              <th style="width: 54%;">Hak Akses &amp; Ruang Lingkup Tugas</th>
+              <th style="width: 24%;">Pengguna</th>
+              <th style="width: 24%;">Menu yang Dapat Diakses</th>
+              <th style="width: 52%;">Peran &amp; Batasan Penggunaan</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Pengunjung Publik</strong><br /><span class="pill pill-amber">Tanpa Login</span></td>
-              <td><code>index.html</code></td>
-              <td>Membaca edukasi hukum, mencari kontak Satpol PP/Dishub di direktori daerah, dan mengecek status laporan berdasarkan kode tiket (<code>RJK-001</code>) tanpa melihat identitas pribadi pelapor.</td>
+              <td><strong>Pengunjung Umum</strong><br /><span class="pill pill-amber">Tanpa Login</span></td>
+              <td>Beranda, Direktori, Info Hukum, Cek Status Tiket, Tentang Kami</td>
+              <td>Bebas membaca permasalahan dan dasar hukum, memakai checklist persiapan melapor, mencari kontak Satpol PP/Dishub daerah, dan mengecek status laporan via nomor tiket tanpa melihat identitas pribadi pelapor.</td>
             </tr>
             <tr>
-              <td><strong>User Pelapor</strong><br /><span class="pill pill-amber">role: pelapor</span></td>
-              <td><code>register.html</code><br /><code>login.html</code><br /><code>index.html#lapor</code><br /><code>dashboard.html</code><br /><code>akun.html</code></td>
-              <td>Mendaftar akun warga, login dengan opsi <em>Ingat Saya</em>, mengirim laporan pelanggaran trotoar lengkap dengan foto bukti dan GPS/Maps, meneruskan teks ke WhatsApp, memantau progres 1–5 laporannya sendiri, dan mengubah data akun.</td>
+              <td><strong>Warga Pelapor</strong><br /><span class="pill pill-amber">Akun Terdaftar</span></td>
+              <td>Daftar Akun, Login, Form Lapor Trotoar, Dashboard Pelapor, Pengaturan Akun</td>
+              <td>Mendaftar akun warga, login dengan opsi <em>Ingat Saya</em>, mengirim laporan pelanggaran trotoar beserta lokasi/peta dan foto bukti, memantau tahapan progres 1–5 laporannya sendiri, dan memperbarui data akun.</td>
             </tr>
             <tr>
-              <td><strong>Admin Satpol PP</strong><br /><span class="pill pill-emerald">role: admin_satpol_pp</span></td>
-              <td><code>login.html</code><br /><code>dashboard-satpolpp.html</code><br /><code>akun.html</code></td>
-              <td>Masuk melalui akun instansi yang telah disiapkan (tidak bisa didaftarkan publik), memeriksa laporan yang ditujukan ke <em>Satpol PP</em> atau <em>Keduanya</em>, memilih tahap progres 1–5 + catatan petugas, mengunduh/mencetak <strong>Rekap Laporan</strong>, menambah kontak direktori, dan mengatur akun.</td>
+              <td><strong>Admin Satpol PP</strong><br /><span class="pill pill-emerald">Akun Instansi</span></td>
+              <td>Login, Dashboard Satpol PP, Pengaturan Akun</td>
+              <td>Masuk memakai akun resmi instansi (tidak tersedia di form pendaftaran umum), memeriksa laporan untuk Satpol PP atau Keduanya, memilih tahap progres 1–5 beserta catatan petugas, mengunduh/mencetak Rekap Laporan, dan menambah kontak direktori.</td>
             </tr>
             <tr>
-              <td><strong>Admin Dishub</strong><br /><span class="pill pill-emerald">role: admin_dishub</span></td>
-              <td><code>login.html</code><br /><code>dashboard-dishub.html</code><br /><code>akun.html</code></td>
-              <td>Masuk melalui akun instansi yang telah disiapkan, memeriksa antrean laporan untuk <em>Dinas Perhubungan</em> atau <em>Keduanya</em>, memperbarui tahap progres 1–5 + catatan petugas, mengunduh/mencetak <strong>Rekap Laporan</strong>, menambah kontak direktori, dan mengatur akun.</td>
+              <td><strong>Admin Dishub</strong><br /><span class="pill pill-emerald">Akun Instansi</span></td>
+              <td>Login, Dashboard Dishub, Pengaturan Akun</td>
+              <td>Masuk memakai akun resmi instansi, memeriksa antrean laporan untuk Dinas Perhubungan atau Keduanya, memperbarui tahap progres 1–5 beserta catatan petugas, mengunduh/mencetak Rekap Laporan, dan menambah kontak direktori.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout">
-        <strong>Keamanan Autentikasi:</strong> Halaman <code>login.html</code> hanya menyediakan satu portal login tunggal (tanpa tombol pintas kredensial admin dan tanpa pemilih peran manual) untuk mencegah penyalahgunaan akses. Peran pengguna diverifikasi langsung dari tabel <code>profiles</code> di Supabase yang dijaga oleh <em>Row Level Security (RLS)</em> dan trigger pencegah perubahan <code>role</code> dari sisi klien.
+        <strong>Keamanan &amp; Privasi Akses:</strong> Halaman masuk hanya menyediakan satu portal login terpadu tanpa tombol pintas akun instansi. Sistem otomatis mengenali apakah pengguna merupakan Warga Pelapor atau Petugas Instansi sehingga halaman tindak lanjut hanya dapat dibuka oleh petugas berwenang, sementara identitas pelapor tidak dibuka ke pencarian tiket publik.
       </div>
 
       <div style="margin-top: 18px;">
         <span class="chapter-label">Bab IV</span>
-        <h2 class="chapter-title">Alur Kerja Lengkap (<em>End-to-End Flow</em>)</h2>
+        <h2 class="chapter-title">Alur Penggunaan Website</h2>
       </div>
 
       <div class="flow-list">
         <div class="flow-step">
           <div class="flow-num">1</div>
           <div class="flow-body">
-            <strong>Akses Publik Tanpa Login (<code>index.html</code>)</strong>
-            <span>Pengunjung membaca dasar hukum trotoar, mencari kontak resmi Satpol PP/Dishub di Direktori Daerah, atau mengecek status pengaduan via kode tiket (<code>RJK-xxx</code>).</span>
+            <strong>Pengunjung Membaca Edukasi &amp; Mencari Kontak (Tanpa Login)</strong>
+            <span>Pengunjung memahami permasalahan hukum dan dasar peraturannya, memeriksa checklist kesiapan melapor, mencari kontak resmi Satpol PP/Dishub daerah di Direktori, atau mengecek tiket pengaduan.</span>
           </div>
         </div>
         <div class="flow-step">
           <div class="flow-num">2</div>
           <div class="flow-body">
-            <strong>Registrasi &amp; Login Pelapor (<code>register.html</code> → <code>login.html</code>)</strong>
-            <span>Saat hendak mengirim laporan baru, warga mendaftar sebagai Pelapor lalu login menggunakan email, password, dan opsi <em>Ingat saya</em>.</span>
+            <strong>Pendaftaran &amp; Login Warga Pelapor</strong>
+            <span>Jika ingin membuat laporan baru, warga membuka menu <strong>Daftar</strong> untuk membuat akun pelapor lalu masuk di menu <strong>Login</strong> (tersedia pilihan <em>Ingat Saya</em>).</span>
           </div>
         </div>
         <div class="flow-step">
           <div class="flow-num">3</div>
           <div class="flow-body">
-            <strong>Pengisian Form Laporan Cerdas (<code>index.html#lapor</code>)</strong>
-            <span>Pelapor memilih jenis pelanggaran (sistem otomatis menyarankan instansi tujuan), wilayah, patokan jalan (validasi min. 8 karakter), koordinat GPS/Google Maps, foto bukti (maks. 5 MB), dan kronologi. Saat disimpan, sistem menerbitkan kode tiket resmi dan tautan WhatsApp.</span>
+            <strong>Pengisian Form Laporan Penyalahgunaan Trotoar</strong>
+            <span>Pelapor memilih jenis pelanggaran (saran instansi tujuan muncul otomatis), mengisi wilayah dan patokan jalan, mengambil titik lokasi GPS atau menempel tautan Google Maps, melampirkan foto bukti, dan menulis kronologi. Setelah dikirim, terbit nomor tiket resmi (<code>RJK-xxx</code>) dan pesan siap kirim ke WhatsApp.</span>
           </div>
         </div>
         <div class="flow-step">
           <div class="flow-num">4</div>
           <div class="flow-body">
-            <strong>Verifikasi &amp; Pembaruan Progres 1–5 oleh Admin Instansi</strong>
-            <span>Admin Satpol PP atau Dishub memeriksa detail laporan, lalu menekan opsi tahap progres sebenarnya: <strong>(1) Laporan diterima → (2) Laporan diperiksa → (3) Diteruskan ke instansi → (4) Menunggu tindak lanjut → (5) Selesai ditindaklanjuti</strong> beserta catatan petugas.</span>
+            <strong>Pemeriksaan &amp; Pembaruan Progres 1–5 oleh Instansi</strong>
+            <span>Admin Satpol PP atau Dishub memeriksa rincian aduan pelapor, lalu memilih tahap progres sesuai kondisi nyata di lapangan: <strong>(1) Laporan diterima → (2) Laporan diperiksa → (3) Diteruskan ke instansi → (4) Menunggu tindak lanjut → (5) Selesai ditindaklanjuti</strong> beserta catatan petugas.</span>
           </div>
         </div>
         <div class="flow-step">
           <div class="flow-num">5</div>
           <div class="flow-body">
-            <strong>Pemantauan Pelapor &amp; Rekapitulasi Instansi</strong>
-            <span>Pelapor melihat perkembangan progres secara real-time di <code>dashboard.html</code>, sedangkan admin dapat menyaring periode dan mengekspor <strong>Rekap Laporan</strong> (CSV/Excel atau Cetak PDF).</span>
+            <strong>Pelapor Memantau Progres &amp; Instansi Merekap Laporan</strong>
+            <span>Pelapor melihat perkembangan aduannya di <strong>Dashboard Pelapor</strong>, sementara petugas instansi menyaring periode dan mengunduh atau mencetak <strong>Rekap Laporan</strong> sebagai bahan evaluasi penertiban.</span>
           </div>
         </div>
       </div>
@@ -708,74 +738,79 @@
     <!-- HALAMAN 4: BAB V & BAB VI -->
     <section class="sheet">
       <span class="chapter-label">Bab V</span>
-      <h2 class="chapter-title">Panduan Penggunaan Langkah demi Langkah</h2>
+      <h2 class="chapter-title">Tata Cara Penggunaan Langkah demi Langkah</h2>
 
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="card">
-          <h4>A. Cara Pelapor Membuat &amp; Memantau Laporan</h4>
+          <h4>A. Tata Cara Pengunjung Umum</h4>
           <ol>
-            <li>Klik <strong>Daftar</strong> (<code>register.html</code>) untuk membuat akun warga baru, lalu masuk lewat <strong>Login</strong> (<code>login.html</code>).</li>
-            <li>Buka bagian <strong>Lapor Trotoar</strong> di <code>index.html#lapor</code>.</li>
-            <li>Isi jenis pelanggaran, wilayah, lokasi/patokan, koordinat GPS/Maps, foto bukti (opsional), dan kronologi.</li>
-            <li>Klik <strong>Simpan &amp; Kirim Laporan</strong> untuk memperoleh nomor tiket (<code>RJK-xxx</code>), atau klik <strong>Buka WhatsApp</strong> bila perlu mengirim langsung ke chat instansi.</li>
-            <li>Klik <strong>← Dashboard Saya</strong> di navbar atau di atas form laporan untuk memantau progres tahap 1–5 pada <code>dashboard.html</code>.</li>
-            <li>Buka menu <strong>Pengaturan Akun</strong> (<code>akun.html</code>) jika ingin memperbarui profil, nomor HP, email, atau kata sandi.</li>
+            <li>Buka halaman utama website <strong>Ruang Jalan Kita</strong>.</li>
+            <li>Baca bagian <strong>Permasalahan Hukum</strong> dan <strong>Informasi Hukum</strong> (UU &amp; PP).</li>
+            <li>Gunakan <strong>Direktori Kontak</strong>: pilih Instansi, Provinsi, dan Kabupaten/Kota atau klik baris daerah di tabel, lalu salin nomor atau buka WhatsApp.</li>
+            <li>Untuk cek tiket tanpa login, ketik nomor tiket (misal <code>RJK-001</code>) di bagian <strong>Status Laporan</strong> lalu klik <strong>Cek Status</strong>.</li>
           </ol>
         </div>
 
         <div class="card">
-          <h4>B. Cara Admin Satpol PP &amp; Dishub Bekerja</h4>
+          <h4>B. Tata Cara Warga Pelapor</h4>
           <ol>
-            <li>Masuk melalui <code>login.html</code> memakai akun resmi instansi; sistem otomatis membuka <code>dashboard-satpolpp.html</code> atau <code>dashboard-dishub.html</code>.</li>
-            <li>Pilih laporan masuk pada daftar antrean untuk meninjau lokasi, tautan Google Maps, foto bukti, dan kronologi pelapor.</li>
-            <li>Klik salah satu dari <strong>5 tombol tahap progres</strong> sesuai kondisi lapangan nyata, tambahkan catatan petugas, lalu klik <strong>Simpan &amp; Kabari Progres ke Pelapor</strong>.</li>
-            <li>Gulir ke bagian <strong>Rekap Laporan Masuk</strong> untuk memfilter periode (Hari Ini, 7 Hari, 30 Hari, Bulan Ini), lalu klik <strong>Unduh CSV</strong> atau <strong>Cetak / PDF</strong>.</li>
-            <li>Gunakan <strong>Pengaturan Akun</strong> di kanan atas header untuk mengganti profil, wilayah tugas, email, atau kata sandi admin.</li>
+            <li>Klik <strong>Daftar</strong> di pojok kanan atas untuk membuat akun pelapor, lalu masuk lewat tombol <strong>Login</strong>.</li>
+            <li>Buka menu <strong>Lapor Trotoar</strong> dan centang daftar periksa kesiapan laporan.</li>
+            <li>Lengkapi jenis pelanggaran, wilayah, lokasi/patokan, titik GPS/Maps, foto bukti, dan kronologi.</li>
+            <li>Klik <strong>Simpan &amp; Kirim Laporan</strong> untuk mendapat nomor tiket resmi, atau klik <strong>Buka WhatsApp</strong>.</li>
+            <li>Klik <strong>Dashboard Saya</strong> di navbar untuk memantau tahapan 1–5 laporan Anda, atau buka <strong>Pengaturan Akun</strong> untuk mengubah profil, email, dan kata sandi.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h4>C. Tata Cara Admin Instansi</h4>
+          <ol>
+            <li>Masuk melalui tombol <strong>Login</strong> menggunakan akun resmi Satpol PP atau Dishub; halaman dashboard instansi akan terbuka otomatis.</li>
+            <li>Pilih laporan pada daftar antrean untuk melihat lokasi, tautan Google Maps, foto bukti, dan kronologi warga.</li>
+            <li>Tekan salah satu dari <strong>5 tombol tahap progres</strong> sesuai tindak lanjut nyata, isi catatan petugas, lalu klik <strong>Simpan &amp; Kabari Progres ke Pelapor</strong>.</li>
+            <li>Buka bagian <strong>Rekap Laporan</strong> di bawah untuk menyaring periode serta klik <strong>Unduh CSV</strong> atau <strong>Cetak / PDF</strong>.</li>
+            <li>Gunakan menu <strong>Pengaturan Akun</strong> di kanan atas header bila ingin memperbarui data pos atau kata sandi.</li>
           </ol>
         </div>
       </div>
 
       <div style="margin-top: 16px;">
         <span class="chapter-label">Bab VI</span>
-        <h2 class="chapter-title">Struktur File &amp; Poin Presentasi Fakultas Hukum</h2>
+        <h2 class="chapter-title">Ringkasan Menu Website, Etika Digital &amp; Poin Presentasi</h2>
       </div>
 
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th style="width: 30%;">Nama File</th>
-              <th style="width: 70%;">Fungsi di Dalam Sistem</th>
+              <th style="width: 30%;">Nama Menu / Halaman</th>
+              <th style="width: 70%;">Fungsi bagi Pengguna</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>index.html</code></td>
-              <td>Halaman publik: Hero, Direktori Satpol PP &amp; Dishub Indonesia, Tabel Kontak Daerah, Informasi Hukum, Form Pelaporan Warga (login gate, validasi real-time, smart input), dan Lacak Status Tiket.</td>
+              <td><strong>Beranda &amp; Masalah Hukum</strong></td>
+              <td>Menjelaskan gambaran permasalahan alih fungsi trotoar serta kelompok masyarakat yang terdampak (mahasiswa, penyandang disabilitas, lansia, dan pejalan kaki umum).</td>
             </tr>
             <tr>
-              <td><code>login.html</code> &amp; <code>register.html</code></td>
-              <td>Portal login tunggal (<em>Remember Me</em> + deteksi peran otomatis) dan halaman pendaftaran khusus warga Pelapor.</td>
+              <td><strong>Direktori Kontak Daerah</strong></td>
+              <td>Pencarian kontak resmi Satpol PP &amp; Dinas Perhubungan berdasarkan provinsi dan kabupaten/kota lengkap dengan tabel sumber resmi dan rujukan SP4N-LAPOR!.</td>
             </tr>
             <tr>
-              <td><code>dashboard.html</code></td>
-              <td>Dashboard Pelapor: 4 kartu statistik, filter/pencarian tiket, detail pengaduan, timeline progres 1–5, dan riwayat log pembaruan.</td>
+              <td><strong>Informasi Hukum, Checklist &amp; FAQ</strong></td>
+              <td>Penjelasan UU No. 22/2009, PP No. 34/2006, dan PP No. 79/2013 beserta nomor pasalnya, daftar periksa 5 langkah sebelum melapor, dan tanya-jawab hukum interaktif.</td>
             </tr>
             <tr>
-              <td><code>dashboard-satpolpp.html</code> &amp; <code>dashboard-dishub.html</code></td>
-              <td>Dashboard terpisah bagi Admin Satpol PP (Navy/Amber) dan Admin Dishub (Teal/Emerald) dengan inspeksi laporan, tombol tahap progres 1–5, rekap laporan CSV/PDF, dan manajemen direktori kontak.</td>
+              <td><strong>Lapor Trotoar &amp; Status Pengaduan</strong></td>
+              <td>Formulir pengaduan terstruktur (khusus pelapor yang sudah login) dengan fitur lokasi otomatis dan pratinjau pesan WhatsApp, serta kolom pelacakan tiket untuk umum.</td>
             </tr>
             <tr>
-              <td><code>akun.html</code></td>
-              <td>Halaman Pengaturan Akun bersama (ubah data diri/instansi, email login, dan kata sandi) untuk semua aktor.</td>
+              <td><strong>Dashboard Pelapor, Satpol PP &amp; Dishub</strong></td>
+              <td>Halaman kerja masing-masing aktor untuk memantau riwayat aduan (Pelapor) serta memeriksa aduan, mengubah tahap progres 1–5, dan mencetak Rekap Laporan (Admin).</td>
             </tr>
             <tr>
-              <td><code>css/style.css</code>, <code>js/supabase-client.js</code>, <code>js/admin-dashboard.js</code></td>
-              <td>Stylesheet responsif + animasi <em>Skeleton Screen</em> + aturan cetak PDF, koneksi Supabase Auth/DB, validasi real-time, smart input, dan logika rekap laporan.</td>
-            </tr>
-            <tr>
-              <td><code>supabase-schema.sql</code>, <code>supabase-seed-admins.sql</code>, <code>supabase-fix-permissions.sql</code>, <code>logo.jpg</code></td>
-              <td>Skema PostgreSQL + RLS + fungsi RPC pelacakan tiket publik, seeding akun admin instansi, pemberian hak akses tabel/sequence, dan logo resmi platform.</td>
+              <td><strong>Pengaturan Akun &amp; Tentang Kami</strong></td>
+              <td>Halaman untuk mengubah profil/email/kata sandi setiap aktor, serta halaman profil kelompok (Viona Valensia &amp; Nelly Melati Putri), alat AI (<strong>Claude</strong> &amp; <strong>ChatGPT</strong>), penyusunan berbasis <strong>Google Sites</strong>, dan etika digital.</td>
             </tr>
           </tbody>
         </table>
@@ -783,10 +818,10 @@
 
       <div class="callout">
         <strong>4 Poin Kunci Saat Presentasi di Fakultas Hukum:</strong>
-        (1) <em>Legal Tech</em> yang menerjemahkan norma abstrak <strong>UU 22/2009</strong>, <strong>PP 34/2006</strong>, dan <strong>PP 79/2013</strong> ke layanan warga;
-        (2) Pemisahan kewenangan tegas antara <strong>Satpol PP</strong> dan <strong>Dishub</strong>;
-        (3) Akuntabilitas proses hukum melalui nomor tiket, bukti foto/peta, progres berjenjang 1–5 yang jujur, serta <strong>Rekap Laporan</strong> resmi;
-        (4) Perlindungan privasi pelapor karena pelacakan publik hanya membuka status tiket tanpa membocorkan identitas pelapor.
+        (1) Solusi hukum praktis yang menerjemahkan norma <strong>UU 22/2009</strong>, <strong>PP 34/2006</strong>, dan <strong>PP 79/2013</strong> ke layanan warga;
+        (2) Pemisahan kewenangan yang jelas antara <strong>Satpol PP</strong> dan <strong>Dishub</strong>;
+        (3) Transparansi penanganan aduan lewat nomor tiket, bukti lokasi/foto, tahapan progres 1–5 yang jujur, dan <strong>Rekap Laporan</strong>;
+        (4) Etika digital dan privasi terjaga, disusun dengan platform <strong>Google Sites</strong> serta alat bantu AI (<strong>Claude</strong> &amp; <strong>ChatGPT</strong>) yang dinyatakan secara terbuka di halaman Tentang Kami.
       </div>
     </section>
   </main>

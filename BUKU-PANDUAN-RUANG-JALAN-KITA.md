@@ -220,3 +220,15 @@ Jika website ini dipresentasikan atau diuji di hadapan dosen/penguji Fakultas Hu
 2. **Pemisahan Kewenangan Instansi yang Jelas**: Masyarakat tidak lagi salah sasaran saat melapor—parkir liar diarahkan ke **Dishub**, lapak/penghalang trotoar diarahkan ke **Satpol PP**, dan kasus gabungan dapat ditujukan ke **Keduanya**.
 3. **Akuntabilitas & Transparansi Proses Penegakan Hukum**: Adanya nomor tiket (`RJK-xxx`), riwayat log pembaruan berjenjang (Tahap 1–5), lampiran bukti foto/koordinat peta, serta fitur **Rekap Laporan (CSV/PDF)** mendukung asas keterbukaan dan dokumentasi penertiban yang objektif.
 4. **Privasi & Keamanan Data**: Pelacakan tiket publik (`track_report_by_code`) hanya menampilkan informasi status dan jenis pelanggaran tanpa membocorkan data identitas pribadi pelapor ke publik, serta pendaftaran admin dibatasi agar tidak disalahgunakan pihak luar.
+5. **Keterbukaan Penggunaan AI & Identitas Penyusun (`tentang-kami.html`)**: Halaman **Tentang Kami** memuat nama kelompok, daftar anggota beserta NPM (**Viona Valensia — 250516010**, **Nelly Melati Putri — 250516026**), penyusunan website berbasis **Google Sites** tanpa koding manual dengan bantuan alat AI (**Claude** dan **ChatGPT**), serta komitmen pemeriksaan ulang isi hukum dan etika digital.
+
+---
+
+## BAB VIII — OUTLINE VIDEO PROMOSI & TUTORIAL PENGGUNAAN (3–5 MENIT)
+
+Sesuai ketentuan tugas UAS bagian 2, kelompok dapat menyusun satu video berdurasi **3–5 menit** dengan alur berikut:
+1. **00:00 – 00:45 (Promosi Masalah & Tujuan):** Tampilkan situasi nyata trotoar di sekitar kampus/jalan yang dipakai parkir liar atau lapak, jelaskan siapa yang dirugikan (mahasiswa, pejalan kaki, penyandang disabilitas), dan perkenalkan **Ruang Jalan Kita** sebagai solusi.
+2. **00:45 – 01:40 (Edukasi Hukum & Direktori Publik):** Tunjukkan `index.html` bagian **Permasalahan Hukum**, **Informasi Hukum** (UU 22/2009 Pasal 45/131/275, PP 34/2006 Pasal 34, PP 79/2013 Pasal 54), **Checklist & FAQ**, serta **Direktori Kontak Satpol PP & Dishub**.
+3. **01:40 – 02:50 (Tutorial Pelapor):** Tunjukkan cara daftar (`register.html`), login (`login.html`), mengisi **Form Laporan** (`#lapor` lengkap dengan GPS & foto bukti), menerbitkan tiket `RJK-xxx`, lalu memantau statusnya di `dashboard.html` dan `#status-laporan`.
+4. **02:50 – 04:00 (Tutorial Admin Satpol PP & Dishub + Rekap):** Login sebagai admin instansi, tunjukkan perbedaan tampilan `dashboard-satpolpp.html` & `dashboard-dishub.html`, klik salah satu dari **5 tahap progres** + simpan catatan, lalu tunjukkan **Rekap Laporan** (unduh CSV / Cetak PDF).
+5. **04:00 – 04:30 (Penutup, Tentang Kami & Etika AI):** Buka halaman `tentang-kami.html`, perkenalkan anggota kelompok beserta NPM, sebutkan penggunaan AI secara terbuka, dan ajak audiens menjaga hak pejalan kaki.

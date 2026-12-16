@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081224" />
+  <title>Tentang Kami — Ruang Jalan Kita</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: { xs: '400px' },
+          colors: {
+            brandNavy: { 950: '#081224', 900: '#0f203d', 800: '#16315c', 700: '#1e427a' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Header Responsif -->
+  <header id="siteHeader" class="rjk-header">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 rounded-xl">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="block text-sm xs:text-base sm:text-lg font-bold tracking-tight truncate">Ruang Jalan Kita</span>
+          <span class="hidden lg:block text-xs text-slate-300 truncate">Tentang Kami &amp; Transparansi AI</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
+        <a href="index.html" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Beranda</a>
+        <a href="index.html#direktori" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Direktori</a>
+        <a href="index.html#hukum" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Info Hukum</a>
+        <a href="index.html#lapor" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Lapor Trotoar</a>
+        <a href="tentang-kami.html" class="whitespace-nowrap py-1.5 text-amber-300 font-bold border-b-2 border-amber-400">Tentang Kami</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="navGuestActions" class="flex items-center gap-2">
+          <a href="login.html" class="rjk-compact-nav-btn inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors">
+            Login
+          </a>
+        </div>
+        <div id="navUserActions" class="hidden flex items-center gap-1.5 sm:gap-2">
+          <a id="navDashboardLink" href="dashboard.html" class="rjk-compact-nav-btn inline-flex items-center gap-1.5 whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
+            Dashboard
+          </a>
+          <a href="akun.html" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors">
+            Akun
+          </a>
+        </div>
+        <button type="button" id="btnMobileMenu" aria-label="Buka menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer">
+          <svg id="iconHamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <nav id="mobileNav" class="hidden lg:hidden border-t border-slate-800 bg-brandNavy-900 px-3.5 sm:px-6 py-3 space-y-1 text-sm font-medium">
+      <a href="index.html" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Beranda Utama</a>
+      <a href="index.html#direktori" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Direktori Kontak</a>
+      <a href="index.html#hukum" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Informasi Hukum</a>
+      <a href="index.html#lapor" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Trotoar</a>
+      <a href="tentang-kami.html" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg bg-amber-400/15 text-amber-300 font-bold">Tentang Kami</a>
+      <div id="mobileGuestLinks" class="pt-2 mt-2 border-t border-slate-800">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="login.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Login</a>
+          <a href="register.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-slate-800 text-white font-semibold text-xs border border-slate-700">Daftar Pelapor</a>
+        </div>
+      </div>
+      <div id="mobileUserLinks" class="hidden pt-2 mt-2 border-t border-slate-800">
+        <div class="grid grid-cols-2 gap-2">
+          <a id="mobileDashboardLink" href="dashboard.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Dashboard</a>
+          <a href="akun.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-slate-800 text-white font-semibold text-xs border border-slate-700">Pengaturan Akun</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Tentang Kami -->
+    <section class="rjk-hero-bg text-white border-b border-slate-200 py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-7">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-xl shrink-0">
+          <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
+          </svg>
+        </div>
+        <div class="space-y-3 text-center md:text-left min-w-0">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            Tugas Akhir Proyek Kelompok UAS • Fakultas Hukum
+          </span>
+          <h1 class="text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Tentang Kami — Kelompok Ruang Jalan Kita
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
+            Website <strong>Ruang Jalan Kita</strong> dikembangkan sebagai solusi hukum dan pelayanan publik berbasis web untuk melindungi hak pejalan kaki atas fasilitas trotoar serta mempermudah pelaporan yang tepat sasaran kepada Satpol PP dan Dinas Perhubungan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <!-- 1. Identitas Kelompok & Anggota -->
+      <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Profil Penyusun</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Identitas Kelompok &amp; Anggota</h2>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-brandNavy-900 text-amber-300 text-xs font-bold w-fit">
+            Kelompok Ruang Jalan Kita
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Anggota 1 -->
+          <article class="rjk-card-light p-5 space-y-3 border-t-4 border-t-amber-400">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-brandNavy-950 text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">
+                VV
+              </div>
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Anggota 1</span>
+                <h3 class="text-base font-extrabold text-slate-900 truncate">Viona Valensia</h3>
+                <p class="text-xs font-semibold text-slate-600">NPM: 250516010</p>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- Anggota 2 -->
+          <article class="rjk-card-light p-5 space-y-3 border-t-4 border-t-emerald-500">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-brandNavy-950 text-emerald-300 font-extrabold text-sm flex items-center justify-center shrink-0">
+                NM
+              </div>
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Anggota 2</span>
+                <h3 class="text-base font-extrabold text-slate-900 truncate">Nelly Melati Putri</h3>
+                <p class="text-xs font-semibold text-slate-600">NPM: 250516026</p>
+              </div>
+            </div>
+
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Transparansi Penggunaan Alat Kecerdasan Buatan (AI) -->
+      <section class="rjk-card-light p-5 sm:p-7 space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Keterbukaan Akademik &amp; Aspek Penilaian</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Alat Kecerdasan Buatan (AI) yang Digunakan</h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Sesuai ketentuan tugas akhir mengenai etika akademik dan keterbukaan penggunaan teknologi, kelompok kami menyatakan secara terbuka bahwa website ini disusun sebagai proyek mahasiswa Fakultas Hukum tanpa membuat program dari nol menggunakan bahasa pemrograman, melainkan menggunakan <strong>Google Sites</strong> sebagai wadah penyusunan halaman dengan bantuan alat kecerdasan buatan (AI) berikut:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <h3 class="text-sm sm:text-base font-bold text-brandNavy-950">1. Claude</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Digunakan sebagai alat bantu menyusun blok/komponen interaktif siap pakai untuk Google Sites (formulir pelaporan trotoar, pelacakan progres tiket, dashboard tindak lanjut instansi, serta rekap laporan) beserta perapian tata letak agar nyaman dibuka di HP maupun laptop.
+            </p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <h3 class="text-sm sm:text-base font-bold text-brandNavy-950">2. ChatGPT</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Digunakan pada tahap perencanaan awal struktur halaman Google Sites (Direktori Satpol PP Indonesia, halaman informasi hukum, daftar periksa, dan alur status pengaduan), <strong>pembuatan/perancangan logo Ruang Jalan Kita</strong>, serta penyusunan kerangka teks edukasi agar ramah dibaca masyarakat.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50 border border-amber-300 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong>Tanggung Jawab Kelompok atas Isi Hukum:</strong> Seluruh informasi hukum yang dihasilkan bersama AI—meliputi <strong>UU Nomor 22 Tahun 2009</strong> (Pasal 45, Pasal 131, Pasal 275), <strong>PP Nomor 34 Tahun 2006</strong> (Pasal 34 ayat 3–4), <strong>PP Nomor 79 Tahun 2013</strong> (Pasal 26 huruf g &amp; Pasal 54), serta pembagian wewenang <strong>Satpol PP</strong> dan <strong>Dishub</strong>—telah diperiksa ulang kebenaran serta keberlakuannya oleh kelompok dan sepenuhnya menjadi tanggung jawab akademik anggota kelompok.
+        </div>
+      </section>
+
+      <!-- 3. Etika Digital, Privasi Data & Hak Cipta -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rjk-card-dark p-5 sm:p-7 space-y-4">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+            Etika Digital &amp; Perlindungan Data
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Komitmen Privasi &amp; Hak Cipta</h2>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed list-disc pl-5">
+            <li><strong>Perlindungan Data Pribadi:</strong> Pelacakan status publik melalui penelusuran nomor tiket hanya menampilkan nomor tiket, jenis pelanggaran, wilayah umum, dan status tindak lanjut—identitas pelapor dijaga kerahasiaannya dari publik.</li>
+            <li><strong>Etika Pelaporan:</strong> Pelapor diimbau mengambil foto bukti kondisi trotoar/objek pelanggaran tanpa menyebarluaskan wajah atau data pribadi pihak lain secara melanggar privasi.</li>
+            <li><strong>Kontak Resmi Sumber Terbuka:</strong> Daftar nomor kontak Satpol PP dan Dishub bersumber dari portal/dokumen pelayanan resmi pemerintah yang dicantumkan rujukan sumbernya.</li>
+            <li><strong>Kebersihan Hak Cipta Aset:</strong> Website memakai logo proyek sendiri dan ikon standar yang aman dipakai secara bebas tanpa menyalin aset berhak cipta milik pihak lain tanpa izin.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 rjk-card-light p-5 sm:p-7 space-y-4 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brandNavy-700">Kelengkapan Tugas Akhir</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Panduan &amp; Video Penggunaan</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Akses buku panduan resmi (siap cetak PDF A4) serta halaman utama untuk menguji langsung seluruh alur pelaporan dan dashboard instansi.
+            </p>
+          </div>
+          <div class="space-y-2.5 pt-2">
+            <a href="buku-panduan.html" class="rjk-btn-primary w-full text-xs sm:text-sm">
+              Buka Buku Panduan &amp; Cetak PDF
+            </a>
+            <a href="index.html#lapor" class="rjk-btn-navy w-full text-xs sm:text-sm">
+              Coba Fitur Pelaporan Trotoar
+            </a>
+            <a href="index.html" class="inline-flex items-center justify-center min-h-[42px] w-full px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold">
+              ← Kembali ke Beranda
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-brandNavy-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 safe-bottom flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+      <p class="font-semibold text-white">Ruang Jalan Kita — Halaman Tentang Kami &amp; Etika Digital</p>
+      <span class="text-slate-400">Viona Valensia (250516010) • Nelly Melati Putri (250516026)</span>
+    </div>
+  </footer>
+
+  <script src="js/supabase-client.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const btnMobileMenu = document.getElementById('btnMobileMenu');
+      const mobileNav = document.getElementById('mobileNav');
+      const iconHamburger = document.getElementById('iconHamburger');
+      const iconClose = document.getElementById('iconClose');
+
+      if (btnMobileMenu && mobileNav) {
+        btnMobileMenu.addEventListener('click', function () {
+          const isOpen = !mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden', isOpen);
+          iconHamburger.classList.toggle('hidden', !isOpen);
+          iconClose.classList.toggle('hidden', isOpen);
+          btnMobileMenu.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const { client, isLive } = RJK.initSupabase();
+      RJK.getActiveUser(client, isLive).then(function (user) {
+        const guest = document.getElementById('navGuestActions');
+        const logged = document.getElementById('navUserActions');
+        const dashLink = document.getElementById('navDashboardLink');
+        const mobileGuest = document.getElementById('mobileGuestLinks');
+        const mobileUser = document.getElementById('mobileUserLinks');
+        const mobileDash = document.getElementById('mobileDashboardLink');
+        if (user) {
+          const dashUrl = RJK.getDashboardUrl(user.role);
+          if (guest) guest.classList.add('hidden');
+          if (logged) logged.classList.remove('hidden');
+          if (dashLink) dashLink.href = dashUrl;
+          if (mobileGuest) mobileGuest.classList.add('hidden');
+          if (mobileUser) mobileUser.classList.remove('hidden');
+          if (mobileDash) mobileDash.href = dashUrl;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

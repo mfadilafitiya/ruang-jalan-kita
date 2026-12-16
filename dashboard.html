@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
   <title>Dashboard Pelapor — Ruang Jalan Kita</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,14 +29,18 @@
   <header id="siteHeader" class="rjk-header">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
       <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <img src="logo.jpg" alt="Logo Ruang Jalan Kita" class="rjk-brand-logo" />
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
+          </svg>
+        </div>
         <div class="min-w-0">
           <span class="block text-sm xs:text-base font-bold tracking-tight truncate">Ruang Jalan Kita</span>
           <span id="dashSubTitle" class="hidden lg:block text-xs text-slate-300 truncate">Dashboard Pelapor</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-200">
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-200">
         <a href="index.html" class="hover:text-amber-300 transition-colors whitespace-nowrap">Halaman Publik</a>
         <a href="index.html#direktori" class="hover:text-amber-300 transition-colors whitespace-nowrap">Direktori Kontak</a>
         <a href="index.html#lapor" class="hover:text-amber-300 transition-colors whitespace-nowrap">Buat Laporan</a>
@@ -57,7 +58,7 @@
         <button type="button" id="btnLogout" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-700 text-slate-100 text-xs font-semibold transition-colors cursor-pointer">
           Keluar
         </button>
-        <button type="button" id="btnMobileMenu" aria-label="Buka menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer">
+        <button type="button" id="btnMobileMenu" aria-label="Buka menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer">
           <svg id="iconHamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
           <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
@@ -65,7 +66,7 @@
     </div>
 
     <!-- Menu Mobile -->
-    <nav id="mobileNav" class="hidden md:hidden border-t border-slate-800 bg-brandNavy-900 px-4 py-3 space-y-1 text-sm font-medium">
+    <nav id="mobileNav" class="hidden lg:hidden border-t border-slate-800 bg-brandNavy-900 px-4 py-3 space-y-1 text-sm font-medium">
       <div class="px-3 py-2 mb-1 rounded-lg bg-slate-800/70 flex items-center justify-between gap-2 text-xs">
         <span id="namaUserMobile" class="font-semibold text-white truncate">Memuat...</span>
         <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold shrink-0">Pelapor</span>
