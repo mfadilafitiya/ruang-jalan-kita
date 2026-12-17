@@ -290,7 +290,7 @@
           }
 
           if (res.data && res.data.session) {
-            window.location.href = getNextTarget();
+            RJK.navigateTo(getNextTarget());
           } else {
             RJK.showInlineBanner(regBanner, 'success', 'Pendaftaran berhasil! Cek inbox email Anda untuk konfirmasi (jika aktif), lalu masuk melalui halaman Login.');
           }
@@ -300,7 +300,7 @@
           db.users.push(newUser);
           RJK.simpanDemoDb(db);
           localStorage.setItem(RJK.DEMO_SESSION_KEY, JSON.stringify(newUser));
-          window.location.href = getNextTarget();
+          RJK.navigateTo(getNextTarget());
         }
       });
     })();

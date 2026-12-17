@@ -1825,10 +1825,20 @@
         sinkronkanStatusAuthUI();
         await muatDataPublikDanUser();
 
-        const initHash = RJK.getInitHash();
-        if (initHash && initHash.length > 1) {
-          const target = document.getElementById(initHash.slice(1));
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        let scrollId = '';
+        try {
+          scrollId = sessionStorage.getItem('rjk_scroll_to') || '';
+          if (scrollId) sessionStorage.removeItem('rjk_scroll_to');
+        } catch (err) {}
+        if (!scrollId) {
+          const initHash = RJK.getInitHash();
+          if (initHash && initHash.length > 1) scrollId = initHash.slice(1);
+        }
+        if (scrollId) {
+          setTimeout(function () {
+            const target = document.getElementById(scrollId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
         }
       })();
     })();

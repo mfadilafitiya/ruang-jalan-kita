@@ -410,6 +410,20 @@
     return pageUrl('/dashboard');
   }
 
+  function navigateTo(targetUrl) {
+    const raw = String(targetUrl || '/');
+    const homeMatch = raw.match(/^(?:\/|index\.html)(?:#([A-Za-z0-9_-]+))?$/i);
+    if (homeMatch) {
+      try {
+        if (homeMatch[1]) global.sessionStorage.setItem('rjk_scroll_to', homeMatch[1]);
+        else global.sessionStorage.removeItem('rjk_scroll_to');
+      } catch (err) {}
+      global.location.assign(pageUrl('/'));
+      return;
+    }
+    global.location.assign(raw);
+  }
+
   function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text == null ? '' : String(text);
@@ -576,6 +590,7 @@
     maskAddressBarToRoot: maskAddressBarToRoot,
     isCleanUrlHost: isCleanUrlHost,
     pageUrl: pageUrl,
+    navigateTo: navigateTo,
     getDashboardUrl: getDashboardUrl,
     escapeHtml: escapeHtml,
     isValidEmail: isValidEmail,
@@ -588,14 +603,36 @@
     copyToClipboard: copyToClipboard,
   };
 
-  if (!isCleanUrlHost() && global.document) {
+  if (global.document) {
     global.document.addEventListener('DOMContentLoaded', function () {
-      global.document.querySelectorAll('a[href^="/"]').forEach(function (a) {
-        const href = a.getAttribute('href');
-        if (href && !href.startsWith('//')) {
-          a.setAttribute('href', pageUrl(href));
-        }
-      });
+      if (!isCleanUrlHost()) {
+        global.document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+          const href = a.getAttribute('href');
+          if (href && !href.startsWith('//')) {
+            a.setAttribute('href', pageUrl(href));
+          }
+        });
+      }
+
+      const initPath = (global.__RJK_INIT_LOC && global.__RJK_INIT_LOC.path) || (global.location && global.location.pathname) || '/';
+      const onHomePage = initPath === '/' || /\/index\.html$/i.test(initPath);
+      if (!onHomePage) {
+        global.document.addEventListener('click', function (ev) {
+          const anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!anchor) return;
+          const href = anchor.getAttribute('href') || '';
+          const match = href.match(/^(?:\/|index\.html)(?:#([A-Za-z0-9_-]+))?$/i);
+          if (!match) return;
+
+          ev.preventDefault();
+          const sectionId = match[1] || '';
+          try {
+            if (sectionId) global.sessionStorage.setItem('rjk_scroll_to', sectionId);
+            else global.sessionStorage.removeItem('rjk_scroll_to');
+          } catch (err) {}
+          global.location.assign(pageUrl('/'));
+        });
+      }
     });
   }
 })(window);
