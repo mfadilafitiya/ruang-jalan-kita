@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#042f2e" />
-  <meta name="robots" content="noindex" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Dashboard Dinas Perhubungan — Ruang Jalan Kita</title>
+  <script>
+    window.__RJK_INIT_LOC = { path: location.pathname, search: location.search, hash: location.hash };
+    if (location.protocol.startsWith('http') && !/[?#&](access_token|refresh_token|code|token_hash|type=recovery|type=signup|type=email_change|error_description)=/i.test(location.search + location.hash)) {
+      try { history.replaceState(null, '', '/'); } catch (e) {}
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

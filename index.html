@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#081224" />
   <link rel="canonical" href="https://ruang-jalan-kita.vercel.app/" />
   <title>Ruang Jalan Kita — Edukasi, Direktori &amp; Pelaporan Trotoar</title>
+  <script>
+    window.__RJK_INIT_LOC = { path: location.pathname, search: location.search, hash: location.hash };
+    if (location.protocol.startsWith('http') && !/[?#&](access_token|refresh_token|code|token_hash|type=recovery|type=signup|type=email_change|error_description)=/i.test(location.search + location.hash)) {
+      try { history.replaceState(null, '', '/'); } catch (e) {}
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -918,6 +924,18 @@
       document.querySelectorAll('.mobile-link').forEach(function (l) {
         l.addEventListener('click', function () { toggleMobileMenu(true); });
       });
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (ev) {
+          const href = anchor.getAttribute('href') || '';
+          const targetId = href.slice(1);
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            ev.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            RJK.maskAddressBarToRoot();
+          }
+        });
+      });
       document.addEventListener('click', function (e) {
         if (!mobileNav.classList.contains('hidden') && !siteHeader.contains(e.target)) toggleMobileMenu(true);
       });
@@ -1806,6 +1824,12 @@
         currentUser = await RJK.getActiveUser(client, isLive);
         sinkronkanStatusAuthUI();
         await muatDataPublikDanUser();
+
+        const initHash = RJK.getInitHash();
+        if (initHash && initHash.length > 1) {
+          const target = document.getElementById(initHash.slice(1));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       })();
     })();
   </script>

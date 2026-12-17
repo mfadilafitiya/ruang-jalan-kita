@@ -275,6 +275,7 @@
   async function getActiveUser(client, isLive) {
     if (isLive && client) {
       const sess = await client.auth.getSession();
+      maskAddressBarToRoot();
       const authUser = sess && sess.data && sess.data.session ? sess.data.session.user : null;
       if (!authUser) return null;
 
@@ -345,6 +346,29 @@
     if (role === 'admin_satpol_pp') return 'Admin Satpol PP';
     if (role === 'admin_dishub') return 'Admin Dishub';
     return 'Pelapor';
+  }
+
+  function getInitSearch() {
+    if (global.__RJK_INIT_LOC && typeof global.__RJK_INIT_LOC.search === 'string') {
+      return global.__RJK_INIT_LOC.search;
+    }
+    return global.location ? (global.location.search || '') : '';
+  }
+
+  function getInitHash() {
+    if (global.__RJK_INIT_LOC && typeof global.__RJK_INIT_LOC.hash === 'string') {
+      return global.__RJK_INIT_LOC.hash;
+    }
+    return global.location ? (global.location.hash || '') : '';
+  }
+
+  function maskAddressBarToRoot() {
+    if (!global.location || !global.location.protocol || !global.location.protocol.startsWith('http')) return;
+    if (global.location.pathname !== '/' || global.location.search || global.location.hash) {
+      try {
+        global.history.replaceState(null, '', '/');
+      } catch (e) {}
+    }
   }
 
   function isCleanUrlHost() {
@@ -547,6 +571,9 @@
     logoutUser: logoutUser,
     isAdminRole: isAdminRole,
     formatRoleLabel: formatRoleLabel,
+    getInitSearch: getInitSearch,
+    getInitHash: getInitHash,
+    maskAddressBarToRoot: maskAddressBarToRoot,
     isCleanUrlHost: isCleanUrlHost,
     pageUrl: pageUrl,
     getDashboardUrl: getDashboardUrl,

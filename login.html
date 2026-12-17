@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
-  <link rel="canonical" href="https://ruang-jalan-kita.vercel.app/login" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Login — Ruang Jalan Kita</title>
+  <script>
+    window.__RJK_INIT_LOC = { path: location.pathname, search: location.search, hash: location.hash };
+    if (location.protocol.startsWith('http') && !/[?#&](access_token|refresh_token|code|token_hash|type=recovery|type=signup|type=email_change|error_description)=/i.test(location.search + location.hash)) {
+      try { history.replaceState(null, '', '/'); } catch (e) {}
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -236,7 +242,7 @@
         if (RJK.isAdminRole(role)) {
           return RJK.getDashboardUrl(role);
         }
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(RJK.getInitSearch());
         const next = params.get('next');
         if (next && !next.startsWith('http') && !next.startsWith('//')) {
           return RJK.pageUrl(next.startsWith('/') ? next : '/' + next.replace(/\.html/i, ''));
@@ -302,14 +308,15 @@
 
       // Tampilkan info jika masih ada sesi aktif atau baru kembali dari konfirmasi email
       (async function showCurrentSessionIfAny() {
-        const params = new URLSearchParams(window.location.search);
-        const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+        const params = new URLSearchParams(RJK.getInitSearch());
+        const hashParams = new URLSearchParams((RJK.getInitHash() || '').replace(/^#/, ''));
         const urlErr = hashParams.get('error_description') || params.get('error_description');
         if (urlErr) {
           RJK.showInlineBanner(loginBanner, 'error', 'Verifikasi email gagal: ' + urlErr);
         }
 
         const user = await RJK.getActiveUser(client, isLive);
+        RJK.maskAddressBarToRoot();
         if (params.get('confirmed') === '1' && user) {
           RJK.showInlineBanner(loginBanner, 'success', 'Email berhasil dikonfirmasi! Mengalihkan ke halaman laporan...');
           setTimeout(function () {

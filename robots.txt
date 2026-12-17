@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard
-Disallow: /dashboard-satpolpp
-Disallow: /dashboard-dishub
-Disallow: /akun
 
 Sitemap: https://ruang-jalan-kita.vercel.app/sitemap.xml
