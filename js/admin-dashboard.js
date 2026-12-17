@@ -80,7 +80,7 @@
     if (btnLogout) {
       btnLogout.addEventListener('click', async function () {
         await RJK.logoutUser(client, isLive);
-        window.location.href = 'index.html';
+        window.location.href = RJK.pageUrl('/');
       });
     }
 
@@ -738,7 +738,7 @@
     (async function boot() {
       currentUser = await RJK.getActiveUser(client, isLive);
       if (!currentUser) {
-        window.location.href = 'login.html?next=' + encodeURIComponent(pageFile);
+        window.location.href = RJK.pageUrl('/login?next=' + encodeURIComponent(pageFile));
         return;
       }
       if (currentUser.role !== expectedRole) {

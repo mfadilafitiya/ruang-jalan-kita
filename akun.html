@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
+  <meta name="robots" content="noindex" />
   <title>Pengaturan Akun — Ruang Jalan Kita</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -42,7 +43,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a id="btnBackDashboard" href="dashboard.html" class="inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">
+        <a id="btnBackDashboard" href="/dashboard" class="inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">
           ← Dashboard
         </a>
         <button type="button" id="btnLogout" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
@@ -125,10 +126,10 @@
             <span>Ubah Kata Sandi (Password)</span>
           </a>
           <div class="border-t border-slate-100 pt-2 mt-2 space-y-1">
-            <a id="sideBackDashboard" href="dashboard.html" class="flex items-center gap-2 min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-brandNavy-900 font-bold">
+            <a id="sideBackDashboard" href="/dashboard" class="flex items-center gap-2 min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-brandNavy-900 font-bold">
               ← Kembali ke Dashboard
             </a>
-            <a id="sidePublicLink" href="index.html" class="flex items-center gap-2 min-h-[42px] px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-600">
+            <a id="sidePublicLink" href="/" class="flex items-center gap-2 min-h-[42px] px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-600">
               Buka Halaman Publik
             </a>
           </div>
@@ -312,7 +313,7 @@
 
       document.getElementById('btnLogout').addEventListener('click', async function () {
         await RJK.logoutUser(client, isLive);
-        window.location.href = 'index.html';
+        window.location.href = RJK.pageUrl('/');
       });
 
       document.querySelectorAll('.btn-pw-toggle').forEach(function (btn) {
@@ -486,7 +487,7 @@
 
         if (isLive && client) {
           const emailRedirect = window.location.protocol.startsWith('http')
-            ? window.location.origin + '/akun.html'
+            ? window.location.origin + RJK.pageUrl('/akun')
             : undefined;
           const res = await client.auth.updateUser(
             { email: newEmail },
@@ -668,7 +669,7 @@
       (async function boot() {
         currentUser = await RJK.getActiveUser(client, isLive);
         if (!currentUser) {
-          window.location.href = 'login.html?next=akun.html';
+          window.location.href = RJK.pageUrl('/login?next=' + encodeURIComponent('/akun'));
           return;
         }
         applyRoleTheme(currentUser.role);

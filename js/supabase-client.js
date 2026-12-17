@@ -347,10 +347,43 @@
     return 'Pelapor';
   }
 
+  function isCleanUrlHost() {
+    const proto = global.location && global.location.protocol;
+    const host = global.location && global.location.hostname;
+    if (proto === 'file:') return false;
+    if (host === 'localhost' || host === '127.0.0.1') return false;
+    return true;
+  }
+
+  function pageUrl(cleanPath) {
+    const raw = String(cleanPath || '/');
+    if (isCleanUrlHost()) return raw;
+    if (raw === '/' || raw.startsWith('/#') || raw.startsWith('/?')) {
+      return 'index.html' + raw.slice(1);
+    }
+    const m = raw.match(/^\/([a-z0-9-]+)([?#].*)?$/i);
+    if (m) {
+      let rest = m[2] || '';
+      if (rest.includes('next=')) {
+        rest = rest.replace(/next=([^&]+)/g, function (_, encVal) {
+          try {
+            const decoded = decodeURIComponent(encVal);
+            if (decoded.startsWith('/')) {
+              return 'next=' + encodeURIComponent(pageUrl(decoded));
+            }
+          } catch (e) {}
+          return 'next=' + encVal;
+        });
+      }
+      return m[1] + '.html' + rest;
+    }
+    return raw;
+  }
+
   function getDashboardUrl(role) {
-    if (role === 'admin_satpol_pp') return 'dashboard-satpolpp.html';
-    if (role === 'admin_dishub') return 'dashboard-dishub.html';
-    return 'dashboard.html';
+    if (role === 'admin_satpol_pp') return pageUrl('/dashboard-satpolpp');
+    if (role === 'admin_dishub') return pageUrl('/dashboard-dishub');
+    return pageUrl('/dashboard');
   }
 
   function escapeHtml(text) {
@@ -514,6 +547,8 @@
     logoutUser: logoutUser,
     isAdminRole: isAdminRole,
     formatRoleLabel: formatRoleLabel,
+    isCleanUrlHost: isCleanUrlHost,
+    pageUrl: pageUrl,
     getDashboardUrl: getDashboardUrl,
     escapeHtml: escapeHtml,
     isValidEmail: isValidEmail,
@@ -525,4 +560,15 @@
     showInlineBanner: showInlineBanner,
     copyToClipboard: copyToClipboard,
   };
+
+  if (!isCleanUrlHost() && global.document) {
+    global.document.addEventListener('DOMContentLoaded', function () {
+      global.document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+        const href = a.getAttribute('href');
+        if (href && !href.startsWith('//')) {
+          a.setAttribute('href', pageUrl(href));
+        }
+      });
+    });
+  }
 })(window);

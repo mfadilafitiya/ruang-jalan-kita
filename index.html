@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
+  <link rel="canonical" href="https://ruang-jalan-kita.vercel.app/" />
   <title>Ruang Jalan Kita — Edukasi, Direktori &amp; Pelaporan Trotoar</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -46,12 +47,12 @@
 
       <!-- Tengah: Navigasi Halaman -->
       <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
-        <a id="navCenterDashboard" href="dashboard.html" class="hidden whitespace-nowrap py-1.5 px-2.5 lg:px-3 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold hover:bg-amber-400/25 transition-colors">← Dashboard</a>
+        <a id="navCenterDashboard" href="/dashboard" class="hidden whitespace-nowrap py-1.5 px-2.5 lg:px-3 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold hover:bg-amber-400/25 transition-colors">← Dashboard</a>
         <a href="#direktori" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Direktori</a>
         <a href="#hukum" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Info Hukum</a>
         <a href="#lapor" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Lapor Trotoar</a>
         <a href="#status-laporan" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Status</a>
-        <a href="tentang-kami.html" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Tentang Kami</a>
+        <a href="/tentang-kami" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Tentang Kami</a>
       </nav>
 
       <!-- Kanan: Skeleton Auth / Tombol Login / Info Akun & Dashboard -->
@@ -64,21 +65,21 @@
 
         <!-- Guest Actions -->
         <div id="navGuestActions" class="hidden flex items-center gap-2">
-          <a href="register.html" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors">
+          <a href="/register" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors">
             Daftar
           </a>
-          <a href="login.html" class="rjk-compact-nav-btn inline-flex items-center justify-center whitespace-nowrap min-h-[38px] sm:min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors shadow-sm">
+          <a href="/login" class="rjk-compact-nav-btn inline-flex items-center justify-center whitespace-nowrap min-h-[38px] sm:min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors shadow-sm">
             Login
           </a>
         </div>
 
         <!-- Logged-In Actions -->
         <div id="navUserActions" class="hidden flex items-center gap-1.5 sm:gap-2">
-          <a id="navDashboardLink" href="dashboard.html" class="rjk-compact-nav-btn inline-flex items-center gap-1.5 whitespace-nowrap min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
+          <a id="navDashboardLink" href="/dashboard" class="rjk-compact-nav-btn inline-flex items-center gap-1.5 whitespace-nowrap min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
             <span id="navRoleBadge" class="hidden xl:inline px-1.5 py-0.5 rounded bg-brandNavy-950 text-amber-300 text-[10px]">Pelapor</span>
             <span>Dashboard Saya</span>
           </a>
-          <a href="akun.html" title="Pengaturan Akun" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors">
+          <a href="/akun" title="Pengaturan Akun" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors">
             Akun
           </a>
           <button type="button" id="btnLogoutNav" class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-700 text-slate-100 text-xs font-semibold transition-colors cursor-pointer">
@@ -100,15 +101,15 @@
       <a href="#hukum" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Halaman Informasi Hukum</a>
       <a href="#lapor" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Trotoar</a>
       <a href="#status-laporan" class="mobile-link flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Cek Status Pengaduan</a>
-      <a href="tentang-kami.html" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-amber-300 font-semibold">Tentang Kami (Kelompok &amp; AI)</a>
+      <a href="/tentang-kami" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-amber-300 font-semibold">Tentang Kami (Kelompok &amp; AI)</a>
       <div id="mobileGuestLinks" class="pt-2 mt-2 border-t border-slate-800 grid grid-cols-2 gap-2">
-        <a href="login.html" class="flex items-center justify-center min-h-[42px] rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">Login</a>
-        <a href="register.html" class="flex items-center justify-center min-h-[42px] rounded-lg bg-slate-800 text-white font-semibold text-xs">Daftar Pelapor</a>
+        <a href="/login" class="flex items-center justify-center min-h-[42px] rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">Login</a>
+        <a href="/register" class="flex items-center justify-center min-h-[42px] rounded-lg bg-slate-800 text-white font-semibold text-xs">Daftar Pelapor</a>
       </div>
       <div id="mobileUserLinks" class="hidden pt-2 mt-2 border-t border-slate-800">
         <div class="grid grid-cols-2 gap-2">
-          <a id="mobileDashboardLink" href="dashboard.html" class="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">← Dashboard Saya</a>
-          <a href="akun.html" class="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 text-slate-100 font-semibold text-xs">Pengaturan Akun</a>
+          <a id="mobileDashboardLink" href="/dashboard" class="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">← Dashboard Saya</a>
+          <a href="/akun" class="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-lg bg-slate-800 text-slate-100 font-semibold text-xs">Pengaturan Akun</a>
         </div>
       </div>
     </nav>
@@ -501,10 +502,10 @@
             Anda bebas membaca informasi hukum dan mencari kontak Satpol PP tanpa login. Namun jika ingin membuat laporan pengaduan baru, silakan masuk ke akun pelapor Anda terlebih dahulu.
           </p>
           <div class="flex flex-col xs:flex-row justify-center gap-3 pt-2">
-            <a href="login.html?next=index.html%23lapor" class="rjk-btn-primary text-sm">
+            <a href="/login?next=%2F%23lapor" class="rjk-btn-primary text-sm">
               Login untuk Melapor
             </a>
-            <a href="register.html?next=index.html%23lapor" class="rjk-btn-navy text-sm">
+            <a href="/register?next=%2F%23lapor" class="rjk-btn-navy text-sm">
               Daftar Akun Pelapor
             </a>
           </div>
@@ -517,10 +518,10 @@
               Sedang login sebagai <strong id="laporActiveUserLabel" class="text-slate-950">Pelapor</strong>. Semua laporan baru langsung tercatat di dashboard Anda.
             </p>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <a id="laporBackDashboard" href="dashboard.html" class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-xl bg-brandNavy-900 hover:bg-brandNavy-800 text-amber-300 text-xs font-bold transition-colors">
+              <a id="laporBackDashboard" href="/dashboard" class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-xl bg-brandNavy-900 hover:bg-brandNavy-800 text-amber-300 text-xs font-bold transition-colors">
                 ← Kembali ke Dashboard Laporan
               </a>
-              <a href="akun.html" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors">
+              <a href="/akun" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors">
                 Pengaturan Akun
               </a>
             </div>
@@ -744,7 +745,7 @@
             </div>
           </div>
           <div id="userReportsEmpty" class="hidden rjk-card-light p-6 text-center text-sm text-slate-500">
-            Masukkan nomor laporan di atas untuk melacak status, atau <a href="login.html" class="font-bold text-brandNavy-800 underline">Login</a> untuk melihat daftar laporan Anda.
+            Masukkan nomor laporan di atas untuk melacak status, atau <a href="/login" class="font-bold text-brandNavy-800 underline">Login</a> untuk melihat daftar laporan Anda.
           </div>
         </div>
 
@@ -801,8 +802,8 @@
         <p class="text-slate-400 mt-0.5">Terhubung dengan peran Pelapor, Admin Satpol PP, dan Admin Dinas Perhubungan.</p>
       </div>
       <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-        <a href="tentang-kami.html" class="text-amber-300 hover:underline">Tentang Kami (Kelompok &amp; AI)</a>
-        <a href="buku-panduan.html" class="text-slate-200 hover:text-amber-300 hover:underline">Buku Panduan</a>
+        <a href="/tentang-kami" class="text-amber-300 hover:underline">Tentang Kami (Kelompok &amp; AI)</a>
+        <a href="/buku-panduan" class="text-slate-200 hover:text-amber-300 hover:underline">Buku Panduan</a>
       </div>
     </div>
   </footer>
@@ -1404,7 +1405,7 @@
       laporanForm.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!currentUser) {
-          window.location.href = 'login.html?next=index.html%23lapor';
+          window.location.href = RJK.pageUrl('/login?next=' + encodeURIComponent('/#lapor'));
           return;
         }
         formBanner.classList.add('hidden');

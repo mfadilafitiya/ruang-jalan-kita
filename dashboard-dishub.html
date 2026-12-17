@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#042f2e" />
+  <meta name="robots" content="noindex" />
   <title>Dashboard Dinas Perhubungan — Ruang Jalan Kita</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -46,7 +47,7 @@
           <span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 font-extrabold text-[11px]">Dishub</span>
           <span id="namaUserHeader" class="max-w-[130px] truncate font-medium text-white">Admin Dishub</span>
         </div>
-        <a href="akun.html" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-950 hover:bg-teal-800 border border-emerald-700 text-emerald-200 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+        <a href="/akun" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-950 hover:bg-teal-800 border border-emerald-700 text-emerald-200 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
           <span class="hidden xs:inline">Pengaturan Akun</span>
           <span class="xs:hidden">Akun</span>
@@ -365,7 +366,7 @@
     initAdminDashboard({
       expectedRole: 'admin_dishub',
       agencyName: 'Dinas Perhubungan',
-      pageFile: 'dashboard-dishub.html',
+      pageFile: '/dashboard-dishub',
       accent: 'emerald',
       quickTemplates: [
         'Laporan parkir liar sedang diperiksa petugas Dishub.',

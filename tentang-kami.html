@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
+  <link rel="canonical" href="https://ruang-jalan-kita.vercel.app/tentang-kami" />
   <title>Tentang Kami — Ruang Jalan Kita</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -28,7 +29,7 @@
   <!-- Header Responsif -->
   <header id="siteHeader" class="rjk-header">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 rounded-xl">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 min-w-0 rounded-xl">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
@@ -41,24 +42,24 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-slate-200" aria-label="Navigasi Utama">
-        <a href="index.html" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Beranda</a>
-        <a href="index.html#direktori" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Direktori</a>
-        <a href="index.html#hukum" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Info Hukum</a>
-        <a href="index.html#lapor" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Lapor Trotoar</a>
-        <a href="tentang-kami.html" class="whitespace-nowrap py-1.5 text-amber-300 font-bold border-b-2 border-amber-400">Tentang Kami</a>
+        <a href="/" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Beranda</a>
+        <a href="/#direktori" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Direktori</a>
+        <a href="/#hukum" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Info Hukum</a>
+        <a href="/#lapor" class="whitespace-nowrap py-1.5 hover:text-amber-300 transition-colors">Lapor Trotoar</a>
+        <a href="/tentang-kami" class="whitespace-nowrap py-1.5 text-amber-300 font-bold border-b-2 border-amber-400">Tentang Kami</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <div id="navGuestActions" class="flex items-center gap-2">
-          <a href="login.html" class="rjk-compact-nav-btn inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors">
+          <a href="/login" class="rjk-compact-nav-btn inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors">
             Login
           </a>
         </div>
         <div id="navUserActions" class="hidden flex items-center gap-1.5 sm:gap-2">
-          <a id="navDashboardLink" href="dashboard.html" class="rjk-compact-nav-btn inline-flex items-center gap-1.5 whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
+          <a id="navDashboardLink" href="/dashboard" class="rjk-compact-nav-btn inline-flex items-center gap-1.5 whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
             Dashboard
           </a>
-          <a href="akun.html" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors">
+          <a href="/akun" class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors">
             Akun
           </a>
         </div>
@@ -71,21 +72,21 @@
 
     <!-- Drawer Mobile -->
     <nav id="mobileNav" class="hidden lg:hidden border-t border-slate-800 bg-brandNavy-900 px-3.5 sm:px-6 py-3 space-y-1 text-sm font-medium">
-      <a href="index.html" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Beranda Utama</a>
-      <a href="index.html#direktori" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Direktori Kontak</a>
-      <a href="index.html#hukum" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Informasi Hukum</a>
-      <a href="index.html#lapor" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Trotoar</a>
-      <a href="tentang-kami.html" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg bg-amber-400/15 text-amber-300 font-bold">Tentang Kami</a>
+      <a href="/" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Beranda Utama</a>
+      <a href="/#direktori" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Direktori Kontak</a>
+      <a href="/#hukum" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Informasi Hukum</a>
+      <a href="/#lapor" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-100">Form Laporan Trotoar</a>
+      <a href="/tentang-kami" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg bg-amber-400/15 text-amber-300 font-bold">Tentang Kami</a>
       <div id="mobileGuestLinks" class="pt-2 mt-2 border-t border-slate-800">
         <div class="grid grid-cols-2 gap-2">
-          <a href="login.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Login</a>
-          <a href="register.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-slate-800 text-white font-semibold text-xs border border-slate-700">Daftar Pelapor</a>
+          <a href="/login" class="flex items-center justify-center min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Login</a>
+          <a href="/register" class="flex items-center justify-center min-h-[42px] rounded-xl bg-slate-800 text-white font-semibold text-xs border border-slate-700">Daftar Pelapor</a>
         </div>
       </div>
       <div id="mobileUserLinks" class="hidden pt-2 mt-2 border-t border-slate-800">
         <div class="grid grid-cols-2 gap-2">
-          <a id="mobileDashboardLink" href="dashboard.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Dashboard</a>
-          <a href="akun.html" class="flex items-center justify-center min-h-[42px] rounded-xl bg-slate-800 text-white font-semibold text-xs border border-slate-700">Pengaturan Akun</a>
+          <a id="mobileDashboardLink" href="/dashboard" class="flex items-center justify-center min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Dashboard</a>
+          <a href="/akun" class="flex items-center justify-center min-h-[42px] rounded-xl bg-slate-800 text-white font-semibold text-xs border border-slate-700">Pengaturan Akun</a>
         </div>
       </div>
     </nav>
@@ -215,13 +216,13 @@
             </p>
           </div>
           <div class="space-y-2.5 pt-2">
-            <a href="buku-panduan.html" class="rjk-btn-primary w-full text-xs sm:text-sm">
+            <a href="/buku-panduan" class="rjk-btn-primary w-full text-xs sm:text-sm">
               Buka Buku Panduan &amp; Cetak PDF
             </a>
-            <a href="index.html#lapor" class="rjk-btn-navy w-full text-xs sm:text-sm">
+            <a href="/#lapor" class="rjk-btn-navy w-full text-xs sm:text-sm">
               Coba Fitur Pelaporan Trotoar
             </a>
-            <a href="index.html" class="inline-flex items-center justify-center min-h-[42px] w-full px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold">
+            <a href="/" class="inline-flex items-center justify-center min-h-[42px] w-full px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold">
               ← Kembali ke Beranda
             </a>
           </div>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://ruang-jalan-kita.vercel.app/buku-panduan" />
   <title>Buku Panduan — Ruang Jalan Kita (Edisi Fakultas Hukum)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -540,7 +541,7 @@
       </div>
     </div>
     <div class="toolbar-actions">
-      <a href="index.html" class="btn btn-dark">← Kembali ke Website</a>
+      <a id="btnBackHome" href="/" class="btn btn-dark">← Kembali ke Website</a>
       <button type="button" class="btn btn-amber" onclick="window.print()">Simpan sebagai PDF / Cetak A4</button>
     </div>
   </div>
@@ -825,5 +826,11 @@
       </div>
     </section>
   </main>
+  <script>
+    if (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+      var back = document.getElementById('btnBackHome');
+      if (back) back.setAttribute('href', 'index.html');
+    }
+  </script>
 </body>
 </html>

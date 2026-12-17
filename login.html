@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081224" />
+  <link rel="canonical" href="https://ruang-jalan-kita.vercel.app/login" />
   <title>Login — Ruang Jalan Kita</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -28,7 +29,7 @@
   <!-- Header Ringkas -->
   <header class="border-b border-slate-800 bg-brandNavy-950/90 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+      <a href="/" class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM10 11l-2.5 4.5M10 11l2.5 3.5 2.5-1.5M7.5 15.5L6 20M12.5 14.5l1 5.5" />
@@ -37,10 +38,10 @@
         <span class="text-sm xs:text-base font-bold tracking-tight truncate">Ruang Jalan Kita</span>
       </a>
       <div class="flex items-center gap-2 shrink-0">
-        <a href="index.html" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-100 whitespace-nowrap">
+        <a href="/" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-100 whitespace-nowrap">
           ← Beranda
         </a>
-        <a href="register.html" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold whitespace-nowrap">
+        <a href="/register" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold whitespace-nowrap">
           Daftar
         </a>
       </div>
@@ -87,7 +88,7 @@
         <div id="currentSessionNote" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950 space-y-2">
           <p id="currentSessionText" class="leading-relaxed"></p>
           <div class="flex flex-wrap gap-2">
-            <a id="currentSessionDashLink" href="dashboard.html" class="inline-flex items-center min-h-[34px] px-3 py-1 rounded-lg bg-brandNavy-900 text-amber-300 font-bold">
+            <a id="currentSessionDashLink" href="/dashboard" class="inline-flex items-center min-h-[34px] px-3 py-1 rounded-lg bg-brandNavy-900 text-amber-300 font-bold">
               Buka Dashboard Aktif
             </a>
             <button type="button" id="btnSwitchAccount" class="inline-flex items-center min-h-[34px] px-3 py-1 rounded-lg bg-white border border-amber-400 text-amber-950 font-semibold cursor-pointer">
@@ -164,7 +165,7 @@
 
         <div class="border-t border-slate-200 pt-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <span class="text-slate-600">Belum punya akun pelapor?</span>
-          <a href="register.html" class="font-bold text-brandNavy-800 hover:text-brandNavy-950 underline">Daftar Pelapor Baru →</a>
+          <a href="/register" class="font-bold text-brandNavy-800 hover:text-brandNavy-950 underline">Daftar Pelapor Baru →</a>
         </div>
       </div>
     </div>
@@ -238,9 +239,9 @@
         const params = new URLSearchParams(window.location.search);
         const next = params.get('next');
         if (next && !next.startsWith('http') && !next.startsWith('//')) {
-          return next;
+          return RJK.pageUrl(next.startsWith('/') ? next : '/' + next.replace(/\.html/i, ''));
         }
-        return 'dashboard.html';
+        return RJK.pageUrl('/dashboard');
       }
 
       loginForm.addEventListener('submit', async function (event) {
